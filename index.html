@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>templets hub — 문서 디자인 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <div class="brand">templets hub</div>
+    <div class="hd-actions">
+      <button class="btn ghost" id="themeBtn" title="테마 전환">◐</button>
+      <button class="btn" id="settingsBtn" title="API 설정">⚙ 설정</button>
+      <button class="btn primary" id="newBtn">+ 새 템플릿</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>templets <em>hub</em></h1>
+  <p class="hero-sub">PPT · 보고서 · 자소서 디자인 프롬프트를 모으고, 수정하고, AI로 분석하세요</p>
+  <nav class="doc-tabs" id="docTabs" aria-label="문서 종류"></nav>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="searchInput" type="search" placeholder="이름·무드 검색..." aria-label="템플릿 검색">
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="chips" id="chips"></div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>조건에 맞는 템플릿이 없어요.</div>
+</main>
+
+<!-- 상세/편집 -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <h2 id="dName"></h2><span class="cat" id="dCat"></span>
+      <span class="dirty" id="dDirty">● 수정됨 — 원본은 그대로 유지됩니다</span>
+      <button class="x-btn" id="dClose" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="edit-col">
+        <div id="eColors"></div>
+        <div class="field-row">
+          <div><label>제목 글씨체</label><input type="text" id="eFontTitle" list="fontList"></div>
+          <div><label>본문 글씨체</label><input type="text" id="eFontBody" list="fontList"></div>
+        </div>
+        <div><label>무드 & 레퍼런스</label><input type="text" id="eMood"></div>
+        <div><label>디자인 특성 (줄바꿈으로 구분)</label><textarea id="eChars" rows="4"></textarea></div>
+        <div><label>텍스처</label><input type="text" id="eTexture"></div>
+        <div><label>레이아웃 가이드</label><textarea id="eLayout" rows="3"></textarea></div>
+        <div id="eDocOptions" hidden></div>
+        <p class="note">여기서 바꾼 내용은 프롬프트에만 반영돼요. 원본 템플릿은 절대 바뀌지 않습니다. 계속 쓰고 싶다면 <b>새 템플릿으로 저장</b>하세요.</p>
+      </div>
+      <div class="prompt-col">
+        <label>미리보기 — 글씨체 · 표 · 목차</label>
+        <div class="doc-preview" id="docPreview"></div>
+        <label>생성된 프롬프트</label>
+        <div class="prompt-box mono" id="promptBox"></div>
+        <div class="prompt-actions">
+          <button class="btn primary" id="copyBtn">프롬프트 복사</button>
+          <button class="btn" id="refDlBtn">레퍼런스 다운로드</button>
+          <button class="btn" id="resetBtn">원본으로 초기화</button>
+          <button class="btn" id="saveAsBtn">새 템플릿으로 저장</button>
+          <button class="btn" id="saveOverBtn" hidden>변경사항 저장</button>
+          <button class="btn danger" id="deleteBtn" hidden>삭제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 새 템플릿 -->
+<div class="overlay" id="newOverlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <h2>새 템플릿 만들기</h2>
+      <button class="x-btn" id="nClose" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-grid">
+      <div class="analyze-col">
+        <label>예시 파일 (PDF · HTML · 이미지 · 텍스트)</label>
+        <div class="file-row">
+          <input type="file" id="exampleFile" accept=".pdf,.html,.htm,.txt,.md,.css,.png,.jpg,.jpeg,.webp,.gif" hidden>
+          <button class="btn" id="filePickBtn">파일 선택</button>
+          <span class="file-chip" id="fileChip" hidden><span id="fileName"></span><button class="x-mini" id="fileClearBtn" aria-label="파일 제거">×</button></span>
+        </div>
+        <label>예시 붙여넣기 — 프롬프트·코드·스타일 설명, 또는 AI 분석 결과(JSON)</label>
+        <textarea id="exampleInput" class="mono" placeholder="마음에 든 디자인 프롬프트, CSS/코드 조각, 스타일 설명글을 붙여넣으세요.&#10;&#10;Claude에게 받은 분석 결과 JSON을 붙여넣어도 자동 인식됩니다."></textarea>
+        <div class="prompt-actions">
+          <button class="btn primary" id="aiAnalyzeBtn">AI로 분석 ✦</button>
+          <button class="btn" id="analyzeBtn">빠른 분석</button>
+          <button class="btn ghost" id="aiPromptBtn">AI 분석 프롬프트 복사</button>
+        </div>
+        <div class="hint">
+          <b>AI로 분석</b> — ⚙ 설정에서 API 키를 연결하면 파일이나 텍스트를 Claude가 분석해 폼을 자동 완성해요.<br>
+          <b>빠른 분석</b> — 색상 코드·글씨체를 즉시 추출해 폼을 채워요 (API 불필요).<br>
+          <b>프롬프트 복사</b> — API 키가 없을 때: ① 복사 → ② Claude에 붙여넣어 실행 → ③ 받은 JSON을 위 칸에 붙여넣고 [빠른 분석].
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="field-row">
+          <div><label>문서 종류</label><select id="nDoc"></select></div>
+          <div><label>템플릿 이름</label><input type="text" id="nName" placeholder="예: 딥그린 미니멀"></div>
+        </div>
+        <div><label>카테고리</label><input type="text" id="nCat" list="catList" placeholder="예: 심플"></div>
+        <div id="nColors"></div>
+        <div class="field-row">
+          <div><label>제목 글씨체</label><input type="text" id="nFontTitle" list="fontList" value="Pretendard"></div>
+          <div><label>본문 글씨체</label><input type="text" id="nFontBody" list="fontList" value="Pretendard"></div>
+        </div>
+        <div id="nDocOptions" hidden></div>
+        <div><label>무드 & 레퍼런스</label><input type="text" id="nMood" placeholder="예: 무인양품, 조용한 서점"></div>
+        <div><label>디자인 특성 (줄바꿈으로 구분)</label><textarea id="nChars" rows="3" placeholder="여백 많음&#10;얇은 구분선"></textarea></div>
+        <div class="field-row">
+          <div><label>텍스처</label><input type="text" id="nTexture" placeholder="예: 없음"></div>
+        </div>
+        <div><label>레이아웃 가이드</label><textarea id="nLayout" rows="2" placeholder="예: 좌측 정렬, 상단 얇은 라인"></textarea></div>
+        <div class="prompt-actions">
+          <button class="btn primary" id="nSaveBtn">템플릿 저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- API 설정 -->
+<div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true">
+  <div class="sheet" style="width:min(520px,100%)">
+    <div class="sheet-hd">
+      <h2>API 설정</h2>
+      <button class="x-btn" id="sClose" aria-label="닫기">×</button>
+    </div>
+    <div class="form-col">
+      <div>
+        <label>Anthropic API 키</label>
+        <input type="password" id="sApiKey" class="mono" placeholder="sk-ant-..." autocomplete="off">
+      </div>
+      <div>
+        <label>분석 모델</label>
+        <select id="sModel">
+          <option value="claude-opus-4-8">Claude Opus 4.8 — 가장 정확 (권장)</option>
+          <option value="claude-sonnet-5">Claude Sonnet 5 — 빠르고 저렴</option>
+          <option value="claude-haiku-4-5">Claude Haiku 4.5 — 가장 저렴</option>
+        </select>
+      </div>
+      <div class="hint">
+        키는 <b>이 브라우저(localStorage)에만</b> 저장되고 Anthropic API 외 어디에도 전송되지 않아요.<br>
+        키 발급: <span class="mono">console.anthropic.com</span> → API Keys
+      </div>
+      <div class="prompt-actions">
+        <button class="btn primary" id="sSaveBtn">저장</button>
+        <button class="btn danger" id="sClearBtn">키 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 같은 색 일괄 변경 확인 -->
+<div class="overlay" id="linkOverlay" role="dialog" aria-modal="true">
+  <div class="sheet" style="width:min(440px,100%)">
+    <div class="form-col">
+      <p id="linkMsg" style="margin:0;font-size:14.5px;line-height:1.7"></p>
+      <div class="prompt-actions">
+        <button class="btn primary" id="linkAllBtn">모두 변경</button>
+        <button class="btn" id="linkOneBtn">이번만 변경</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="fontList"></datalist>
+<datalist id="catList"></datalist>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
