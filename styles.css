@@ -54,12 +54,26 @@ textarea{resize:vertical; line-height:1.55}
 label{font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.02em; display:block; margin-bottom:4px}
 
 /* ===== header ===== */
-header{background:var(--paper)}
+/* 스크롤해도 로고·설정·새 템플릿은 항상 잡히도록 상단 고정.
+   카테고리 칩 툴바(z-index:40)보다 위에 있어야 겹칠 때 헤더가 이긴다 */
+header{
+  position:sticky; top:0; z-index:60; background:var(--paper);
+  border-bottom:1px solid transparent; transition:border-color .15s ease, box-shadow .15s ease;
+}
+header.stuck{border-bottom-color:var(--line); box-shadow:0 1px 12px rgba(40,36,28,.06)}
 .hd-top{
-  max-width:1240px; margin:0 auto; padding:16px 24px 0;
+  max-width:1240px; margin:0 auto; padding:12px 24px;
   display:flex; align-items:center; gap:20px; flex-wrap:wrap;
 }
-.brand{font-size:18px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+/* 로고 = 홈 버튼 */
+.brand{
+  font-size:18px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  background:none; border:none; padding:0; color:var(--ink);
+  background-image:linear-gradient(92deg, var(--grad-a), var(--grad-b));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  transition:opacity .12s ease;
+}
+.brand:hover{opacity:.72}
 .hd-actions{margin-left:auto; display:flex; gap:8px; align-items:center}
 
 /* ===== hero ===== */
@@ -114,6 +128,41 @@ header{background:var(--paper)}
 .chip:hover{border-color:var(--muted)}
 .chip.on{background:var(--ink); color:var(--paper); font-weight:600}
 .chip .cnt{opacity:.55; margin-left:4px; font-size:11.5px}
+.chip.fav.on{background:#E8A317; color:#241a00; border-color:#E8A317}
+
+/* 정렬 · 결과 수 — 항상 한 줄 */
+.tool-row{
+  max-width:1240px; margin:8px auto 0; display:flex; align-items:center;
+  justify-content:space-between; gap:10px; flex-wrap:nowrap; white-space:nowrap;
+}
+.result-cnt{font-size:11.5px; color:var(--muted); flex-shrink:0}
+.sort-wrap{display:inline-flex; align-items:center; gap:6px; flex-shrink:0; line-height:1}
+.sort-lb{font-size:11.5px; color:var(--muted); margin:0}
+.sort-sel{
+  border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:999px; padding:3px 24px 3px 11px; font-size:11.5px; font-weight:500;
+  line-height:1.7; height:auto; width:auto; margin:0; appearance:none; cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 13px) 54%, calc(100% - 9px) 54%;
+  background-size:3.5px 3.5px, 3.5px 3.5px; background-repeat:no-repeat;
+}
+.sort-sel:hover{border-color:var(--muted)}
+
+/* 즐겨찾기 별 — 썸네일 좌상단 */
+.fav-btn{
+  position:absolute; top:8px; left:8px; z-index:3; width:26px; height:26px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; font-size:14px; line-height:1; cursor:pointer;
+  background:rgba(255,255,255,.82); color:#9aa0a6;
+  box-shadow:0 1px 4px rgba(0,0,0,.18);
+  /* 썸네일 내용을 가리지 않도록 평소엔 숨기고, 담아둔 것만 항상 보인다 */
+  opacity:0; transition:transform .1s ease, color .1s ease, opacity .12s ease;
+}
+.card:hover .fav-btn, .fav-btn:focus-visible{opacity:1}
+.fav-btn:hover{transform:scale(1.12)}
+.fav-btn.on{color:#E8A317; opacity:1}
+@media (prefers-color-scheme: dark){ .fav-btn{background:rgba(28,28,30,.8)} }
+:root[data-theme="dark"] .fav-btn{background:rgba(28,28,30,.8)}
 .search{position:relative}
 .search input{border-radius:999px; padding:12px 16px 12px 42px; font-size:15px; background:var(--surface)}
 .search svg{position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--muted)}
@@ -238,7 +287,7 @@ main{max-width:1240px; margin:0 auto; padding:26px 24px 80px}
 }
 .pv-page{width:170px; aspect-ratio:210/297; padding:7%}
 .pv-slide{width:250px; aspect-ratio:16/10; padding:5% 6%}
-.pv-para{font-size:3cqw; line-height:1.65; margin-top:2.6cqw; opacity:.9; word-break:keep-all}
+.pv-para{font-size:3cqw; line-height:1.68; margin-top:2.6cqw; opacity:.9; word-break:keep-all}
 .pv-slide .pv-para, .thumb:not(.a4) .pv-para{font-size:2.4cqw}
 .pv-table{margin-top:3cqw; font-size:3cqw; line-height:1}
 .pv-slide .pv-table, .thumb:not(.a4) .pv-table{font-size:2.4cqw}
@@ -248,6 +297,12 @@ main{max-width:1240px; margin:0 auto; padding:26px 24px 80px}
 .pv-tr.head{font-weight:700; border-radius:2px 2px 0 0}
 .pv-tr.body{border-bottom:1px solid; opacity:.9}
 .pv-tr.body span:first-child{text-align:left}
+/* 가운데 정렬 표 (포트폴리오 프로젝트 표) */
+.pv-table.center .pv-tr span,
+.pv-table.center .pv-tr span + span,
+.pv-table.center .pv-tr.body span:first-child{text-align:center}
+.pv-table.wrap .pv-tr span{white-space:normal; word-break:keep-all; line-height:1.35; padding:1.3cqw 1.2cqw}
+
 .pv-toc-row{display:flex; align-items:flex-end; gap:4px; font-size:3.2cqw; margin-top:3.4cqw}
 .pv-slide .pv-toc-row, .thumb:not(.a4) .pv-toc-row{font-size:2.5cqw; margin-top:2.6cqw}
 .pv-dots{flex:1; border-bottom:1px dotted; opacity:.5; margin-bottom:1px}
