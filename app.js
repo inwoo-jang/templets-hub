@@ -22,10 +22,14 @@ const PPT_TEMPLATES = PPT_RAW.map(t => ({
 
 const REPORT_TEMPLATES = [
   {id:'rp_consult', docType:'report', name:'컨설팅 네이비', category:'비즈니스',
-   colors:{bg:'#FFFFFF', text:'#10233F', accent:'#0E5FD8', coverBg:'#FFFFFF', coverText:'#10233F', sectionBg:'#EDF2F9', sectionText:'#10233F'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   // 네이비 + 심플 — 강조색을 원색 블루가 아니라 네이비 그 자체로 두어
+   // 표지·목차·본문이 한 컨셉으로 이어지게 한다. 파생 색도 무채색 계열로 고정.
+   colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#10233F', coverBg:'#FFFFFF', coverText:'#10233F',
+           sectionBg:'#F5F7FA', sectionText:'#10233F', surface:'#F2F4F7', line:'#DCE0E6'},
+   fonts:{title:'Pretendard', body:'Pretendard'},
    coverFill:{mode:'band', side:'bottom', ratio:24, color:'#10233F', text:'#FFFFFF'},
-   mood:'McKinsey·BCG 리포트, 전략 컨설팅', characteristics:['표지: 흰 바탕 + 하단 네이비 밴드','핵심 메시지 한 줄 요약 박스','차트 중심 본문','섹션 넘버링 01/02/03'],
-   texture:'없음', layoutGuide:'표지-목차-Executive Summary-본문-Appendix 구조. 네이비는 표지 하단 밴드와 각 페이지 상단 얇은 헤더바(3mm)에만 쓰고 지면을 덮지 않는다, 하단 페이지 번호'},
+   mood:'McKinsey·BCG 리포트, 전략 컨설팅', characteristics:['표지: 흰 바탕 + 하단 네이비 밴드','네이비 1색 + 무채색만','핵심 메시지 한 줄 요약','차트 중심 본문'],
+   texture:'없음', layoutGuide:'표지-목차-Executive Summary-본문-Appendix 구조. 섹션 제목 위에 대문자 소자 라벨을 얹고 장식은 더하지 않는다. 네이비는 표지 하단 밴드·표 헤더·라벨에만 쓰고 지면을 덮지 않으며, 그 외에는 흰 배경과 무채색 회색만 사용한다. 하단 페이지 번호'},
   {id:'rp_weekly', docType:'report', name:'주간 업무보고', category:'실무',
    colors:{bg:'#FFFFFF', text:'#2B2B2B', accent:'#3D7A5C'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'사내 위클리 리포트, 노션 스타일', characteristics:['이번 주 성과 / 다음 주 계획 2단 구조','체크리스트 스타일','간결한 표','진행률 표시'],
