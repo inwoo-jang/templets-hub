@@ -602,6 +602,18 @@ ${[
 
   /* 섹션 제목 스타일 — 렌더러(titleStyleOf)와 같은 규칙으로 판정해 프롬프트에 적는다 */
   const secTitleSpec = (() => {
+    const picked = {
+      rule:      `제목 아래에 ${P.accent} 짧고 굵은 라인(길이 20mm, 두께 3pt)을 긋는다`,
+      underline: `제목 아래에 ${P.line} 얇은 밑줄(0.5pt)을 제목 폭 전체에 긋는다`,
+      plain:     `제목은 장식 없이 크기(본문의 1.6배)와 위쪽 여백(본문 1.5줄)으로만 위계를 만든다. **세로 바·밑줄·배경 띠를 붙이지 않는다**`,
+      caps:      `제목 위에 "SECTION 01" 형식의 대문자 소자 라벨(자간 0.3em, ${capColor})을 얹고 제목은 장식 없이 크게만`,
+      bar:       `제목 좌측에 ${P.accent} 세로 바(3pt)를 붙이고 번호 + 제목 형식으로 쓴다`,
+      band:      `제목을 ${P.surface} 연한 배경 띠로 감싼다. 세로 바·밑줄은 덧붙이지 않는다`,
+      mark:      `제목 앞에 ${P.accent} 색 □ 기호를 붙인다 (하위 항목은 ○ → - 순서로 위계)`,
+      bignum:    `제목 왼쪽에 대형 섹션 번호("01", 제목의 1.8배 크기)를 나란히 놓는다`,
+      roman:     `대제목 번호를 로마 숫자 대문자(I. II. III.)로 쓰고 번호만 ${P.accent} 색으로 한다`,
+    }[t.titleStyle];
+    if (picked) return picked;
     const s2 = [(t.characteristics || []).join(' '), t.mood || '', t.layoutGuide || ''].join(' ');
     if (/로마 숫자|로마숫자|Ⅰ\. |I\. II\./.test(s2))
       return `대제목 번호를 **로마 숫자 대문자(I. II. III. IV.)** 로 쓰고 번호만 ${P.accent} 색으로, 번호와 제목 사이는 글자 2개 폭만큼 띄운다.
@@ -658,7 +670,9 @@ ${multiBg
 • 본문 행: 배경 없음, ${P.line} 색 가는 가로선만 (0.5pt급)
 • 정렬: 텍스트 좌측 / 숫자 우측, 셀 안쪽 여백 넉넉하게
 • 합계·강조 행이 필요하면 ${P.surface} 배경면 사용
-• 캡션: 표 위 또는 아래, ${capColor} 색, 본문의 80% 크기`;
+• 캡션: 표 위 또는 아래, ${capColor} 색, 본문의 80% 크기
+• 열 너비: 첫 열(항목명)만 내용에 맞춰 좁게 잡고 **나머지 데이터 열은 균등 분할**한다.
+  글자수가 유난히 긴 열이 있으면 그 열만 조금 넓히되, 셀 안에서 글자가 잘리거나 한 글자씩 줄바꿈되지 않게 한다`;
 
   const moodBlock = `━━━ 무드 & 레퍼런스 ━━━
 ${t.mood || '-'}
@@ -893,6 +907,10 @@ ${fontBlock}
 • 본문: "${f.body}" Regular 16~20pt, 줄간격 155% (1.5 미만 금지), 불릿은 3~5개 이내
 • 캡션·출처: "${f.body}" — 본문의 70% 크기, ${capColor} 색
 
+━━━ 중제목 표기 (모든 슬라이드 동일하게) ━━━
+• ${secTitleSpec}
+• 슬라이드마다 다른 표기를 섞지 않는다
+
 ━━━ 슬라이드별 디자인 규격 (해당 슬라이드를 만들 때만 적용) ━━━
 ※ 어떤 슬라이드를 만들지는 위 '분량 적응'이 정한다.
 ① 표지: ${coverBgDesc} + 글자 ${coverTextDesc}. 제목 + 부제, 텍스트 최소 — 강조색 라인·밑줄 바·리본 같은 장식 도형은 표지에 사용하지 않는다.${titleScaleNote}${frameNote}${ovalNote}${coverNote}
@@ -921,6 +939,15 @@ const VOLUMES = {
 const CALLOUTS = [['bar','좌측 굵은 바 + 연한 배경'],['fill','연한 배경 면만'],['box','얇은 테두리만'],
   ['top','상단 굵은 선만'],['icon','좌측 아이콘 + 연한 배경'],['highlight','제목만 형광펜'],
   ['quote','큰 따옴표 인용구'],['label','좌측 라벨칸 + 우측 내용'],['plainline','위아래 선만 (박스 없음)']];
+const TITLE_STYLES = [['auto','자동 — 템플릿 성격에 맞춰'],['rule','제목 아래 짧은 굵은 라인'],
+  ['underline','제목 아래 얇은 밑줄'],['plain','장식 없이 크기·여백만'],['caps','위에 대문자 소자 라벨'],
+  ['bar','좌측 세로 바'],['band','연한 배경 띠'],['mark','□ 기호 (공문서)'],
+  ['bignum','큰 번호 01'],['roman','로마 숫자 I. II.']];
+function titleSelect(el, v){
+  return `<label style="margin-top:10px">중제목 표기</label><select name="${el.id}_title">`
+    + TITLE_STYLES.map(([k, lb]) => `<option value="${k}"${(v || 'auto') === k ? ' selected' : ''}>${lb}</option>`).join('')
+    + '</select>';
+}
 function calloutSelect(el, v){
   return `<label style="margin-top:10px">요약·인용 박스</label><select name="${el.id}_callout">`
     + CALLOUTS.map(([k, lb]) => `<option value="${k}"${(v || 'bar') === k ? ' selected' : ''}>${lb}</option>`).join('')
@@ -941,10 +968,10 @@ function renderDocOptions(el, docType, t){
         <label class="opt"><input type="radio" name="${el.id}_structure" value="cover" ${v === 'cover' ? 'checked' : ''}> 커버페이지 + 목차 분리</label>
         <label class="opt"><input type="radio" name="${el.id}_structure" value="inline" ${v === 'inline' ? 'checked' : ''}> 제목 아래 바로 본문</label>
       </div>
-      ${volSelect(el, 'report', t && t.volume)}${calloutSelect(el, t && t.calloutStyle)}`;
+      ${volSelect(el, 'report', t && t.volume)}${titleSelect(el, t && t.titleStyle)}${calloutSelect(el, t && t.calloutStyle)}`;
   } else if (docType === 'ppt'){
     el.hidden = false;
-    el.innerHTML = volSelect(el, 'ppt', t && t.volume);
+    el.innerHTML = volSelect(el, 'ppt', t && t.volume) + titleSelect(el, t && t.titleStyle);
   } else if (docType === 'cv' || docType === 'folio'){
     const v = !!(t && t.photo);
     const cs = (t && t.careerStyle) === 'bullet' ? 'bullet' : 'table';
@@ -968,6 +995,8 @@ function readDocOptions(el, docType, target){
   if (vs) target.volume = vs.value;
   const cs2 = el.querySelector(`select[name="${el.id}_callout"]`);
   if (cs2) target.calloutStyle = cs2.value;
+  const ts = el.querySelector(`select[name="${el.id}_title"]`);
+  if (ts) target.titleStyle = ts.value;
   if (docType === 'report'){
     const r = el.querySelector(`input[name="${el.id}_structure"]:checked`);
     if (r) target.structure = r.value;
@@ -1968,7 +1997,7 @@ function pageHTML(t, kind){
     </div>`;
   const barChart = () => {
     return `<div style="display:flex;align-items:flex-end;gap:2.2cqw;height:15cqw;border-bottom:1px solid ${P.line};padding:0 1cqw">${
-      S.chart.bars.map((v, i) => `<span style="flex:1;height:${v}%;background:${i === 1 ? P.accent : (i === 3 ? P.accent2 : mixHex(P.line, P.bg, 0.75))};border-radius:0.6cqw 0.6cqw 0 0"></span>`).join('')
+      SAMPLE.chart.bars.map((v, i) => `<span style="flex:1;height:${v}%;background:${i === 1 ? P.accent : (i === 3 ? P.accent2 : mixHex(P.line, P.bg, 0.75))};border-radius:0.6cqw 0.6cqw 0 0"></span>`).join('')
     }</div><div style="font-size:2.2cqw;color:${cap};margin-top:1cqw;${bf}">${SAMPLE.chart.cap}</div>`;
   };
   /* 요약·인용 박스 — 전부 "좌측 굵은 바 + 연한 배경"이면 어느 템플릿을 봐도 똑같아 보인다.
@@ -2096,6 +2125,8 @@ function pageHTML(t, kind){
   /* 섹션 제목 스타일 — 전부 "좌측 세로 바"로 통일되면 템플릿이 다 비슷해 보인다.
      레이아웃 가이드·특성 문구에서 성격을 읽어 6가지 중 하나로 갈린다. */
   const titleStyleOf = () => {
+    // 상세 화면에서 고른 값이 있으면 그것을 쓴다 (문구 자동 판정보다 우선)
+    if (t.titleStyle && t.titleStyle !== 'auto') return t.titleStyle;
     const s2 = [(t.characteristics || []).join(' '), t.mood || '', t.layoutGuide || ''].join(' ');
     if (/로마 숫자|로마숫자|Ⅰ\. |I\. II\./.test(s2)) return 'roman';   // I. II. III. 대제목
     // 좌측 세로 바는 명시적으로 요청한 템플릿에만 (기본값으로 쓰면 전부 똑같아 보인다)
@@ -2108,6 +2139,19 @@ function pageHTML(t, kind){
     return 'plain';   // 장식 없이 크기·여백으로만 위계 (기본)
   };
   const qStyle = titleStyleOf();
+  /* 슬라이드 제목 아래 장식 — 지금까지 전 템플릿이 「짧은 굵은 라인」 하나뿐이었다.
+     제목 스타일 선택과 같은 값을 읽어 갈라준다. */
+  const slideRule = (w) => {
+    switch (qStyle){
+      case 'plain':     return '';
+      case 'underline': return `<div style="height:0.18cqw;background:${P.line};margin-top:1.4cqw"></div>`;
+      case 'band':      return `<div style="height:0.9cqw;background:${mixHex(P.accent, P.bg, 0.35)};margin-top:1.4cqw"></div>`;
+      case 'caps':      return `<div style="width:${w}cqw;height:0.3cqw;background:${P.accent};margin-top:1.2cqw"></div>`;
+      case 'bar': case 'mark': case 'roman': case 'bignum':
+                        return `<div style="height:1px;background:${P.line};margin-top:1.4cqw"></div>`;
+      default:          return `<div style="width:${w}cqw;height:0.9cqw;background:${P.accent};margin-top:1.4cqw"></div>`;
+    }
+  };
   // 로마 숫자 — 공문서·백서의 대제목 번호 (I. II. III. IV.)
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   const qTitle = (n, s, first) => {
@@ -2129,6 +2173,9 @@ function pageHTML(t, kind){
         return `<div style="display:flex;align-items:baseline;gap:2.2cqw;margin-top:${mt}">
           <span style="${tf};font-weight:700;font-size:3.9cqw;color:${P.accent};letter-spacing:.04em">${ROMAN[n] || n}.</span>
           <span style="${base}font-size:3.9cqw">${s}</span></div>`;
+      case 'underline': // 제목 폭 전체에 얇은 밑줄
+        return `<div style="margin-top:${mt}"><div style="${base}font-size:3.8cqw">${s}</div>
+          <div style="height:1px;background:${P.line};margin-top:0.9cqw"></div></div>`;
       case 'plain':  // 장식 없이 크기와 여백으로만 위계
         return `<div style="${base}font-size:3.9cqw;margin-top:${mt};letter-spacing:-.01em">${s}</div>`;
       case 'caps':   // 대문자 소자 라벨 + 큰 제목 (미니멀)
@@ -2155,12 +2202,12 @@ function pageHTML(t, kind){
       </div>`;
     case 'slide-toc': return `
       <div style="color:${P.sectionText};${tf};font-weight:800;font-size:4.6cqw">목차</div>
-      <div style="width:8cqw;height:0.9cqw;background:${P.accent};margin-top:1.6cqw"></div>
+      ${slideRule(8)}
       <div style="margin-top:2.5cqw">${tocRows(P.sectionText, SAMPLE.slidePages)}</div>
       ${footer('CONTENTS', mixHex(P.sectionText, pageBgFor(kind, P), 0.6))}`;
     case 'slide-body': return `
       <div style="color:${P.text};${tf};font-weight:800;font-size:4.2cqw">${SAMPLE.bodyTitle}</div>
-      <div style="width:9cqw;height:0.9cqw;background:${P.accent};margin-top:1.4cqw"></div>
+      ${slideRule(9)}
       ${h.code
         ? codeBlock + bullets([`핵심 키워드는 <b style="color:${P.accent}">신택스 컬러</b>로 강조`])
         : `<div style="display:flex;gap:4cqw;margin-top:3cqw;align-items:stretch">
@@ -2173,7 +2220,7 @@ function pageHTML(t, kind){
       ${footer('03', cap)}`;
     case 'slide-table': return `
       <div style="color:${P.text};${tf};font-weight:800;font-size:4.2cqw">${SAMPLE.tableTitle}</div>
-      <div style="width:9cqw;height:0.9cqw;background:${P.accent};margin-top:1.4cqw"></div>
+      ${slideRule(9)}
       ${table}
       <div style="font-size:2.2cqw;color:${cap};margin-top:1.2cqw;${bf}">${SAMPLE.tableCap}</div>
       ${footer('04', cap)}`;
@@ -2196,7 +2243,7 @@ function pageHTML(t, kind){
     }
     case 'toc-page': return `
       <div style="color:${P.sectionText};${tf};font-weight:700;font-size:4.4cqw">목차</div>
-      <div style="width:8cqw;height:0.8cqw;background:${P.accent};margin-top:1.6cqw"></div>
+      ${slideRule(8)}
       <div style="margin-top:3cqw">${tocRows(P.sectionText, SAMPLE.docPages)}</div>
       ${footer('CONTENTS', mixHex(P.sectionText, pageBgFor(kind, P), 0.6))}`;
     case 'section-page': return `

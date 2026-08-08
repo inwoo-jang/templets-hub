@@ -209,6 +209,33 @@ coverFill:{
 - 템플릿마다 성격에 맞게 기본값을 흩뿌려 둔다 — 44개 템플릿에 8종이 고르게 분포
 - 새 템플릿을 넣을 때 `calloutStyle`을 지정하지 않으면 `bar`가 되어 또 똑같아진다. **반드시 지정할 것**
 
+### 중제목 표기 — `titleStyle`은 선택이 자동 판정을 이긴다
+
+`titleStyleOf()`는 **`t.titleStyle`이 `auto`가 아니면 그 값을 그대로 쓴다.** 문구 자동 판정은 그 다음이다.
+상세 화면 드롭다운에서 고른 값이 여기로 들어온다.
+
+PPT의 「제목 아래 짧은 굵은 라인」도 같은 값을 읽는다 (`slideRule()`).
+예전엔 전 슬라이드가 이 라인 하나뿐이라 템플릿이 다 비슷해 보였다.
+
+| 값 | 슬라이드 표기 |
+|---|---|
+| `rule` (기본) | 짧은 굵은 라인 |
+| `underline` | 제목 폭 얇은 밑줄 |
+| `plain` | 없음 |
+| `caps` | 가는 짧은 라인 (라벨과 조합) |
+| `band` | 연한 배경 띠 |
+| `bar` `mark` `roman` `bignum` | 전체 폭 얇은 선 |
+
+### 모달 스크롤 구조
+
+**오버레이를 스크롤시키면 안 된다.** 시트 헤더가 화면 밖으로 잘려나가고 뒤 페이지가 겹쳐 보인다.
+
+- `.overlay` — `overflow:hidden`, `align-items:center`, `z-index:200` (sticky 헤더 60보다 위)
+- `.sheet` — `max-height:94vh; display:flex; flex-direction:column; overflow:hidden`
+- `.sheet-hd` — `flex-shrink:0` (sticky 불필요)
+- `.sheet-body` / `.modal-grid` — `overflow-y:auto; flex:1; min-height:0` ← 여기만 스크롤
+- 딤은 58% + `backdrop-filter:blur(3px)` — 32%로는 뒤 그리드가 비쳐 산만하다
+
 ### 보고서 본문 지면 — `bodyStyle`
 
 보고서는 표지·목차 구조가 같아서 본문 지면까지 똑같으면 색만 다른 템플릿이 된다.

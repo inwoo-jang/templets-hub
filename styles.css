@@ -196,25 +196,31 @@ main{max-width:1240px; margin:0 auto; padding:26px 24px 80px}
 .empty{padding:60px 0; text-align:center; color:var(--muted)}
 
 /* ===== detail overlay ===== */
+/* 모달 — 오버레이는 스크롤하지 않고 시트 내부(.sheet-body)만 스크롤한다.
+   오버레이를 스크롤시키면 시트 헤더가 화면 밖으로 잘려나가고 뒤 페이지와 겹쳐 보인다.
+   헤더(z-index:60)보다 확실히 위에 오도록 z-index를 크게 준다. */
 .overlay{
-  position:fixed; inset:0; z-index:60; background:color-mix(in srgb, var(--ink) 32%, transparent);
-  display:none; align-items:flex-start; justify-content:center; padding:4vh 20px; overflow-y:auto;
+  position:fixed; inset:0; z-index:200;
+  background:color-mix(in srgb, var(--ink) 58%, transparent);
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  display:none; align-items:center; justify-content:center; padding:3vh 20px; overflow:hidden;
 }
 .overlay.open{display:flex}
 .sheet{
   background:var(--paper); border:1px solid var(--line); border-radius:14px;
-  width:min(1080px,100%); box-shadow:var(--shadow); margin-bottom:4vh;
+  width:min(1080px,100%); box-shadow:var(--shadow);
+  max-height:94vh; display:flex; flex-direction:column; overflow:hidden;
 }
 .sheet-hd{
   display:flex; align-items:center; gap:12px; padding:16px 22px;
-  border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper);
-  border-radius:14px 14px 0 0; z-index:5; flex-wrap:wrap;
+  border-bottom:1px solid var(--line); background:var(--paper);
+  border-radius:14px 14px 0 0; flex-wrap:wrap; flex-shrink:0;
 }
 .sheet-hd h2{margin:0; font-size:18px; letter-spacing:-.02em; display:flex; align-items:center; gap:8px}
 .sheet-hd .cat{font-size:12px; color:var(--muted); font-weight:500}
 .dirty{font-size:11.5px; font-weight:600; color:var(--ok); display:none}
 .dirty.on{display:inline}
-.sheet-body{display:grid; grid-template-columns:390px 1fr; gap:0}
+.sheet-body{display:grid; grid-template-columns:390px 1fr; gap:0; overflow-y:auto; flex:1; min-height:0}
 @media (max-width:860px){ .sheet-body{grid-template-columns:1fr} }
 .edit-col{padding:18px 22px 24px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:14px}
 @media (max-width:860px){ .edit-col{border-right:none; border-bottom:1px solid var(--line)} }
@@ -228,14 +234,14 @@ main{max-width:1240px; margin:0 auto; padding:26px 24px 80px}
 .prompt-box{
   background:var(--surface); border:1px solid var(--line); border-radius:10px;
   padding:16px 18px; font-size:12.5px; line-height:1.7; white-space:pre-wrap;
-  overflow-x:auto; flex:1; max-height:520px; overflow-y:auto;
+  overflow-x:auto; flex:1; min-height:220px; overflow-y:auto;
 }
 .prompt-actions{display:flex; gap:8px; flex-wrap:wrap}
 .x-btn{margin-left:auto; border:none; background:none; color:var(--muted); font-size:22px; line-height:1; padding:4px 8px}
 .x-btn:hover{color:var(--ink)}
 
 /* ===== new-template modal ===== */
-.modal-grid{display:grid; grid-template-columns:1fr 1fr; gap:0}
+.modal-grid{overflow-y:auto; flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:0}
 @media (max-width:860px){ .modal-grid{grid-template-columns:1fr} }
 .analyze-col{padding:18px 22px 24px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:12px}
 @media (max-width:860px){ .analyze-col{border-right:none; border-bottom:1px solid var(--line)} }
