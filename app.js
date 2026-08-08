@@ -21,7 +21,7 @@ const PPT_TEMPLATES = PPT_RAW.map(t => ({
 }));
 
 const REPORT_TEMPLATES = [
-  {id:'rp_consult', docType:'report', name:'컨설팅 네이비', category:'비즈니스',
+  {id:'rp_consult', docType:'report', name:'컨설팅 네이비', category:'비즈니스', calloutStyle:'top',
    // 네이비 + 심플 — 강조색을 원색 블루가 아니라 네이비 그 자체로 두어
    // 표지·목차·본문이 한 컨셉으로 이어지게 한다. 파생 색도 무채색 계열로 고정.
    colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#10233F', coverBg:'#FFFFFF', coverText:'#10233F',
@@ -30,63 +30,63 @@ const REPORT_TEMPLATES = [
    coverFill:{mode:'band', side:'bottom', ratio:24, color:'#10233F', text:'#FFFFFF'},
    mood:'McKinsey·BCG 리포트, 전략 컨설팅', characteristics:['표지: 흰 바탕 + 하단 네이비 밴드','네이비 1색 + 무채색만','핵심 메시지 한 줄 요약','차트 중심 본문'],
    texture:'없음', layoutGuide:'표지-목차-Executive Summary-본문-Appendix 구조. 섹션 제목 위에 대문자 소자 라벨을 얹고 장식은 더하지 않는다. 네이비는 표지 하단 밴드·표 헤더·라벨에만 쓰고 지면을 덮지 않으며, 그 외에는 흰 배경과 무채색 회색만 사용한다. 하단 페이지 번호'},
-  {id:'rp_weekly', docType:'report', name:'주간 업무보고', category:'실무',
+  {id:'rp_weekly', docType:'report', name:'주간 업무보고', category:'실무', calloutStyle:'bar',
    colors:{bg:'#FFFFFF', text:'#2B2B2B', accent:'#3D7A5C'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'사내 위클리 리포트, 노션 스타일', characteristics:['이번 주 성과 / 다음 주 계획 2단 구조','체크리스트 스타일','간결한 표','진행률 표시'],
    texture:'없음', layoutGuide:'상단 기간·작성자 정보 블록, 항목별 카드형 구분, 이슈사항은 강조색 좌측 바'},
-  {id:'rp_gov', docType:'report', name:'공공·행정 보고서', category:'공공',
+  {id:'rp_gov', docType:'report', name:'공공·행정 보고서', category:'공공', calloutStyle:'label',
    colors:{bg:'#FFFFFF', text:'#222222', accent:'#0F4C81'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'정부 부처 보고서, 공문서', characteristics:['개요-추진배경-세부내용-향후계획 구조','□ ○ - 기호 위계','명조 제목 + 고딕 본문','붙임 문서 표기'],
    texture:'없음', layoutGuide:'중앙 정렬 제목, 본문 들여쓰기 위계 엄격히, 표는 실선 테두리'},
-  {id:'rp_research', docType:'report', name:'리서치 리포트', category:'연구',
+  {id:'rp_research', docType:'report', name:'리서치 리포트', category:'연구', calloutStyle:'quote',
    colors:{bg:'#FFFFFF', text:'#33302B', accent:'#9F1239', coverBg:'#FCFBF7', coverText:'#33302B', sectionBg:'#F4EEE0', sectionText:'#33302B'}, fonts:{title:'Noto Serif KR', body:'Noto Serif KR'},
    mood:'학술 저널, 시장조사 보고서', characteristics:['초록(Abstract) 박스','각주·출처 표기','2단 컬럼 옵션','그래프+해석 세트'],
    texture:'아이보리 종이', layoutGuide:'표지도 본문과 같은 아이보리 배경 — 제목·저자·일자를 중앙 배치하고 위아래 얇은 가로선으로만 구획, 본문은 좁은 행폭으로 가독성 확보'},
-  {id:'rp_ir', docType:'report', name:'IR·투자 리포트', category:'비즈니스',
+  {id:'rp_ir', docType:'report', name:'IR·투자 리포트', category:'비즈니스', calloutStyle:'fill',
    colors:{bg:'#FFFFFF', text:'#101B2E', accent:'#0B7A5C', coverBg:'#F2F7F5', coverText:'#101B2E', sectionBg:'#EBF3EF', sectionText:'#101B2E'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'스타트업 IR, 투자 심사용 인쇄 리포트', characteristics:['흰 배경 + 딥그린 지표 강조','큰 숫자 강조','성장 그래프 중심','투자 하이라이트 3가지'],
    texture:'없음', layoutGuide:'핵심 지표 카드 3분할 — 색 면 대신 얇은 테두리로 구획, 지표 숫자는 가장 크게 강조색으로, 캡션은 회색 소자'},
-  {id:'rp_marketing', docType:'report', name:'마케팅 성과 리포트', category:'실무',
+  {id:'rp_marketing', docType:'report', name:'마케팅 성과 리포트', category:'실무', calloutStyle:'fill',
    colors:{bg:'#FFFFFF', text:'#1F2937', accent:'#E1306C'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'퍼포먼스 마케팅, SNS 결산', characteristics:['KPI 스코어카드','전월 대비 증감 표시 ▲▼','채널별 색상 구분','인사이트 코멘트 박스'],
    texture:'없음', layoutGuide:'상단 요약 지표 4칸, 중단 채널별 차트, 하단 다음 액션 제안'},
-  {id:'rp_minimal', docType:'report', name:'미니멀 화이트', category:'심플',
+  {id:'rp_minimal', docType:'report', name:'미니멀 화이트', category:'심플', calloutStyle:'plainline',
    colors:{bg:'#FFFFFF', text:'#111111', accent:'#9CA3AF'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'애플 문서, 건조하고 정확한 톤', characteristics:['장식 없음','여백으로 위계 표현','얇은 구분선만 사용','흑백 + 회색'],
    texture:'없음', layoutGuide:'좌측 정렬 통일, 제목과 본문 사이 넉넉한 여백, 표도 가로선만'},
-  {id:'rp_proposal', docType:'report', name:'제안서·기획서', category:'비즈니스',
+  {id:'rp_proposal', docType:'report', name:'제안서·기획서', category:'비즈니스', calloutStyle:'quote',
    colors:{bg:'#FFFFFF', text:'#26221C', accent:'#B45309', coverBg:'#F8F7F4', coverText:'#26221C', sectionBg:'#EFEAE1', sectionText:'#26221C'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'브랜딩 에이전시 제안서', characteristics:['문제제기→솔루션→기대효과 스토리라인','섹션 표지 페이지','키워드 대형 타이포','레퍼런스 이미지 그리드'],
    texture:'미세 종이 질감', layoutGuide:'섹션마다 강조색 대형 넘버, 본문은 2단 그리드, 인용구는 들여쓰기+세리프'},
-  {id:'rp_esg', docType:'report', name:'ESG·지속가능 보고서', category:'공공',
+  {id:'rp_esg', docType:'report', name:'ESG·지속가능 보고서', category:'공공', calloutStyle:'icon',
    colors:{bg:'#FFFFFF', text:'#26362B', accent:'#3E7C4F', coverBg:'#F4F8F2', coverText:'#26362B', sectionBg:'#E7F0E4', sectionText:'#26362B'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'기업 지속가능경영 보고서', characteristics:['그린 톤 인포그래픽','목표 대비 달성률','아이콘 + 수치 조합','자연 사진 활용'],
    texture:'재생지 느낌', layoutGuide:'섹션 제목 아래 얇은 선을 짧게 긋는다. 표지는 밝은 재생지 톤 배경에 강조색 그린 가로 밴드 1개 + 하단 자연 이미지 띠, 본문 지표는 원형 게이지로 시각화'},
-  {id:'rp_tech', docType:'report', name:'테크 스펙 문서', category:'테크',
+  {id:'rp_tech', docType:'report', name:'테크 스펙 문서', category:'테크', calloutStyle:'box',
    colors:{bg:'#FFFFFF', text:'#1F2328', accent:'#0B5FCC', surface:'#F4F6F8', line:'#D7DDE4'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'개발 문서, API 스펙, 기술 백서', characteristics:['코드 블록만 연회색 박스로 구분','모노스페이스 수치','다이어그램 중심','버전·변경이력 표'],
    texture:'없음', layoutGuide:'섹션 제목 위에 대문자 소자 라벨을 얹는다. 좌측 목차 사이드바 느낌, 페이지 전체는 흰 배경 유지하고 코드·명령어만 연회색 박스에 모노스페이스로 구분'},
   /* 아래 4종 — "AI가 만든 템플릿" 티를 벗기려고 넣은 개성 서식.
      제목 표기(titleStyleOf)·본문 지면(bodyStyle)·종이 톤을 서로 다르게 잡았다. */
-  {id:'rp_kraft', docType:'report', name:'크라프트', category:'개성', bodyStyle:'default',
+  {id:'rp_kraft', docType:'report', name:'크라프트', category:'개성', calloutStyle:'top', bodyStyle:'default',
    colors:{bg:'#FFFFFF', text:'#2E2822', accent:'#8A6A3E', surface:'#F0E9D9', line:'#DED4BF'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    coverFill:{mode:'band', side:'top', ratio:30, color:'#2E2822', text:'#F8F4EA'},
    mood:'재생지 인쇄물, 활판 느낌의 조사 보고서', characteristics:['재생지 톤 배경','굵은 선과 얇은 선을 겹쳐 사용','제목 아래 얇은 선으로 위계','표는 가로선만'],
    texture:'미세 종이 질감', layoutGuide:'표지는 상단 30%만 진한 먹색 밴드로 채우고 나머지는 재생지 톤으로 비운다. 본문 제목은 아래에 얇은 선을 짧게 그어 위계를 만들고, 굵은 선(2pt)과 얇은 선(0.5pt)을 겹쳐 구획한다'},
-  {id:'rp_journal', docType:'report', name:'저널', category:'개성', bodyStyle:'twocol',
+  {id:'rp_journal', docType:'report', name:'저널', category:'개성', calloutStyle:'quote', bodyStyle:'twocol',
    colors:{bg:'#FFFFFF', text:'#1C1C1C', accent:'#7A1F2B', surface:'#F4F1F1', line:'#DCD8D8'}, fonts:{title:'Noto Serif KR', body:'Noto Serif KR'},
    mood:'학술 저널 지면, 초록과 각주가 있는 논문', characteristics:['본문 2단 컬럼','첫 문단 드롭캡','명조 제목 아래 얇은 선','각주·출처 표기'],
    texture:'없음', layoutGuide:'본문을 2단 컬럼으로 조판하고 첫 문단은 드롭캡(본문 3배, 3줄 높이)으로 시작한다. 제목은 명조로 쓰고 아래에 강조색 얇은 선을 제목 폭 1/3만큼만 긋는다. 각 컬럼 행폭은 35~40자로 좁게 유지'},
-  {id:'rp_margin', docType:'report', name:'마지널', category:'개성', bodyStyle:'marginal',
+  {id:'rp_margin', docType:'report', name:'마지널', category:'개성', calloutStyle:'plainline', bodyStyle:'marginal',
    colors:{bg:'#FFFFFF', text:'#1F1D19', accent:'#3F5B4A', surface:'#F1F4F0', line:'#DEDCD5'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'리서치 노트·전시 도록의 측주 지면', characteristics:['좌측 26%를 측주로 비움','섹션 라벨을 대문자 소자로','본문은 좁은 행폭','장식 없이 여백으로 위계'],
    texture:'없음', layoutGuide:'본문 지면을 좌측 26% 측주 / 우측 74% 본문으로 나누고 사이에 얇은 세로선 1개. 측주에는 대문자 소자 섹션 라벨과 짧은 주석만 우측 정렬로 넣는다. 제목은 장식 없이 크기와 여백으로만 위계를 만든다'},
-  {id:'rp_grid', docType:'report', name:'그리드', category:'개성', bodyStyle:'marginal',
+  {id:'rp_grid', docType:'report', name:'그리드', category:'개성', calloutStyle:'top', bodyStyle:'marginal',
    colors:{bg:'#FFFFFF', text:'#111111', accent:'#D64000', surface:'#F2F2F2', line:'#D8D8D8'}, fonts:{title:'Helvetica Neue', body:'Pretendard'},
    coverFill:{mode:'band', side:'left', ratio:22, color:'#D64000', text:'#FFFFFF'},
    mood:'스위스 국제 양식, 비대칭 그리드', characteristics:['대문자 소자 라벨 + 넓은 자간','비대칭 좌측 컬럼','원색 강조 1색만','격자 정렬 엄격'],
    texture:'없음', layoutGuide:'표지는 좌측 22%만 강조색 세로 밴드로 채우고 제목은 흰 영역에 좌측 정렬. 본문은 측주형 비대칭 그리드로 잡고, 섹션 라벨은 대문자 자간 0.3em 소자로. 강조색은 밴드와 라벨에만 쓴다'},
-  {id:'rp_roman', docType:'report', name:'로만', category:'개성', bodyStyle:'default',
+  {id:'rp_roman', docType:'report', name:'로만', category:'개성', calloutStyle:'label', bodyStyle:'default',
    colors:{bg:'#FFFFFF', text:'#1E1C19', accent:'#1F3A5F', surface:'#F2F4F7', line:'#D8DCE2'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    coverFill:{mode:'band', side:'top', ratio:26, color:'#1F3A5F', text:'#FFFFFF'},
    mood:'정책 백서·연구 용역 보고서, 격식 있는 공식 문서', characteristics:['대제목에 로마 숫자 I. II. III.','명조 제목 + 고딕 본문','위계 4단(로마→아라비아→한글→불릿)','표는 실선 테두리'],
@@ -94,28 +94,47 @@ const REPORT_TEMPLATES = [
   /* 아래 2종 — 실제 문서 파일에서 서식을 추출해 옮긴 것.
      워드: 실제 .docx 내부 스펙(Noto Sans KR / 26·14·12·9pt / 1.→(1) 위계 / 전 셀 실선 표)
      개조식: 한글 공문서 관행(□ ○ - 기호 위계, 명사형 종결, 괘선 표, 붙임 표기) */
-  {id:'rp_word', docType:'report', name:'워드', category:'실무', bodyStyle:'wordish', tableStyle:'ruled',
+  {id:'rp_word', docType:'report', name:'워드', category:'실무', calloutStyle:'box', bodyStyle:'wordish', tableStyle:'ruled',
    colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#2B579A', surface:'#F2F2F2', line:'#BFBFBF'}, fonts:{title:'Noto Sans KR', body:'Noto Sans KR'},
    mood:'워드로 작성한 과제·업무 보고서', characteristics:['제목 26pt + 부제·작성자 메타 줄','섹션 제목 14pt, 본문 12pt','위계는 1. 다음 (1)','표는 전 셀 실선 + 회색 헤더'],
    texture:'없음', layoutGuide:'문서 제목을 좌측 정렬 26pt로 크게 쓰고 바로 아래 부제와 작성자·작성일자를 작은 글씨로 붙인다. 섹션 제목은 14pt 볼드, 본문은 12pt 서술형(~합니다) 종결. 번호 위계는 1. → (1) 두 단계만 쓰고, 표는 모든 셀에 실선 테두리와 회색 헤더 음영을 넣는다'},
-  {id:'rp_gaejo', docType:'report', name:'개조식', category:'공공', bodyStyle:'outline', tableStyle:'ruled',
+  {id:'rp_gaejo', docType:'report', name:'개조식', category:'공공', calloutStyle:'box', bodyStyle:'outline', tableStyle:'ruled',
    colors:{bg:'#FFFFFF', text:'#111111', accent:'#1F3A5F', surface:'#F0F0F0', line:'#9A9A9A'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'한글로 작성한 관공서 보고서·공문', characteristics:['□ ○ - 기호 위계','명사형 종결(~함, ~필요)','핵심 요약은 테두리 글상자','하단 붙임 표기'],
    texture:'없음', layoutGuide:'기호 위계를 □ → ○ → - 순으로 쓰고 단계마다 들여쓰기한다. 문장은 명사형으로 종결(~함, ~임, ~필요)하고 서술형을 섞지 않는다. 핵심 요약은 실선 테두리 글상자로 감싸고, 표는 모든 셀에 실선을 넣는다. 마지막에 「붙임」 표기'},
   /* 아래 3종 — Downloads의 실제 워드 보고서 견본에서 서식을 그대로 옮긴 것.
      표지가 없는 1~2장 문서라 structure는 inline 고정. */
-  {id:'rp_mint', docType:'report', name:'민트', category:'실무', bodyStyle:'dashed', structure:'inline',
+  {id:'rp_mint', docType:'report', name:'민트', category:'실무', calloutStyle:'plainline', bodyStyle:'dashed', structure:'inline',
    colors:{bg:'#FFFFFF', text:'#2B2B2B', accent:'#8FBFB4', surface:'#F2F7F6', line:'#DCE5E3'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'워드 프로젝트 현황 보고서', characteristics:['중앙 정렬 제목','라벨: 값 인라인 표기','섹션 라벨 아래 점선 구분선','서술형 문단, 넉넉한 간격'],
    texture:'없음', layoutGuide:'제목은 중앙 정렬 볼드. 상단에 「라벨: 값」 형식으로 정보를 한 줄씩 적고, 각 섹션은 「라벨:」 아래에 강조색 점선(dashed) 구분선을 긋고 그 아래 서술형 문단을 놓는다. 문단 사이는 넉넉히 띄우고 장식은 점선 외에 쓰지 않는다'},
-  {id:'rp_azure', docType:'report', name:'애저', category:'실무', bodyStyle:'centered', structure:'inline',
+  {id:'rp_azure', docType:'report', name:'애저', category:'실무', calloutStyle:'fill', bodyStyle:'centered', structure:'inline',
    colors:{bg:'#FFFFFF', text:'#333333', accent:'#3A7EBF', surface:'#F0F5FA', line:'#C9C9C9'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'워드 일일 업무 보고서', characteristics:['파란 대형 제목 중앙 정렬','제목 아래 얇은 선 + 메타 한 줄','섹션 제목도 중앙 정렬 파랑','번호 목록 + 하위 · 불릿'],
    texture:'없음', layoutGuide:'제목을 강조색 파랑 대형 볼드로 중앙 정렬하고 아래 얇은 가로선을 긋는다. 그 아래 「일자 / 작성자 / 부서」를 한 줄에 중앙 정렬(라벨은 회색 볼드, 값은 파랑). 섹션 제목도 중앙 정렬 파랑. 본문은 1. 2. 번호 목록으로 항목 사이를 넉넉히 띄우고, 하위는 · 불릿으로 들여쓴다'},
-  {id:'rp_classic', docType:'report', name:'클래식', category:'실무', bodyStyle:'labelcol', structure:'inline',
+  {id:'rp_classic', docType:'report', name:'클래식', category:'실무', calloutStyle:'label', bodyStyle:'labelcol', structure:'inline',
    colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#5A5A5A', surface:'#F4F4F4', line:'#C4C4C4'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'워드 인사 평가서·검토 보고서, 격식 있는 서식', characteristics:['스몰캡스 세리프 제목','섹션 헤더 상하 실선','라벨/값 2열 (라벨은 이탤릭 세리프)','하단 서명·일자란'],
    texture:'없음', layoutGuide:'제목은 세리프 스몰캡스(font-variant:small-caps)로 좌측 정렬. 섹션 헤더는 대문자로 쓰고 위아래에 실선을 둘러 띠처럼 만든다. 본문은 라벨/값 2열로 — 라벨은 이탤릭 세리프 볼드 30% 폭, 값은 고딕. 하단에 작성자·일자 서명란을 실선 위에 나란히 배치'},
+  /* 아래 4종 — 첨부해 준 실제 문서 견본(Canva 계열)의 서식을 옮긴 것 */
+  {id:'rp_process', docType:'report', name:'딥네이비', category:'실무', calloutStyle:'icon', bodyStyle:'default', tableStyle:'ruled',
+   colors:{bg:'#FFFFFF', text:'#1F2933', accent:'#0F3060', surface:'#E9ECF1', line:'#C9D0DA'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   coverFill:{mode:'band', side:'top', ratio:26, color:'#E9ECF1', text:'#0F3060'},
+   mood:'프로세스 문서·업무 매뉴얼, 정돈된 사내 문서', characteristics:['상단 연회색 블록에 대문자 제목','섹션 제목 우측에 원형 아이콘','표는 네이비 헤더 + 회색 줄무늬','작성자·최종수정일 메타 줄'],
+   texture:'없음', layoutGuide:'상단 26%를 연회색 블록으로 두고 그 안에 로고 배지와 대문자 제목을 중앙 배치, 제목 아래 강조색 가로선. 섹션 제목은 강조색으로 쓰고 우측 끝에 원형 아이콘을 두며 제목 아래 얇은 선을 긋는다. 표는 네이비 헤더 + 흰 글자, 본문 행은 연회색 줄무늬'},
+  {id:'rp_forest', docType:'report', name:'포레스트', category:'개성', calloutStyle:'icon', bodyStyle:'default',
+   colors:{bg:'#FFFFFF', text:'#1F2A24', accent:'#1E3A2F', surface:'#DDE6E0', line:'#CBD6CE'}, fonts:{title:'Noto Serif KR', body:'Pretendard'},
+   coverFill:{mode:'band', side:'top', ratio:30, color:'#1E3A2F', text:'#FFFFFF'},
+   mood:'계약서·약관 문서, 격식 있는 법무 서식', characteristics:['상단 딥그린 밴드 + 대형 세리프 제목','안내문은 아이콘 + 연한 박스','핵심 용어는 형광펜 하이라이트','조항 번호는 이탤릭 세리프'],
+   texture:'없음', layoutGuide:'표지 상단 30%를 딥그린으로 채우고 대형 세리프 제목을 흰 글자로 넣는다. 조항 제목은 「1. 정의」 형식의 이탤릭 세리프. 설명 안내문은 좌측 아이콘 + 연한 그린그레이 박스로, 정의되는 핵심 용어는 연한 노란 형광펜 배경으로 강조한다'},
+  {id:'rp_pastel', docType:'report', name:'파스텔', category:'실무', calloutStyle:'label', bodyStyle:'default', tableStyle:'ruled',
+   colors:{bg:'#FFFFFF', text:'#2B2B2B', accent:'#3F3F3F', surface:'#EFEFEA', line:'#C9C9C9'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'전략 기획서·워크북, 항목별 색으로 구분한 문서', characteristics:['좌측 라벨 셀마다 다른 파스텔 색','전 셀 실선 표 서식','항목명은 볼드 중앙 정렬','내용은 불릿으로 나열'],
+   texture:'없음', layoutGuide:'문서 전체를 좌측 라벨 / 우측 내용 2열 표로 구성한다. 좌측 라벨 셀은 항목마다 다른 파스텔 색(연초록·연노랑·연분홍·연파랑·연회색)을 순환 적용하고 글자는 검정 볼드 중앙 정렬. 우측 내용 셀은 흰 배경에 불릿으로 나열하며 표 전체에 실선 테두리를 넣는다'},
+  {id:'rp_memo', docType:'report', name:'메모', category:'실무', calloutStyle:'label', bodyStyle:'default', structure:'inline',
+   colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#1B3FD1', surface:'#FCE7F1', line:'#E8C9DA'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'사내 공지·메모, 밝고 친근한 기업 톤', characteristics:['상단 컬러 배너에 대형 제목','수신·발신·제목 라벨 표','라벨 셀은 연분홍 배경','본문은 불릿 공지 형식'],
+   texture:'없음', layoutGuide:'최상단에 강조색 배너를 가로로 두고 그 안에 대형 제목을 넣는다. 그 아래 「일자 / 수신 / 발신 / 제목」 4행 라벨 표를 두되 라벨 셀만 연분홍 배경으로 칠하고 값 셀은 흰 배경에 아래 얇은 선만. 본문은 인사말 → 불릿 공지 → 맺음말 순서로 서술한다'},
 ];
 
 
@@ -124,62 +143,62 @@ const REPORT_TEMPLATES = [
    섹션 사이 얇은 가로 구분선 → 업무 스킬은 막대 게이지.
    템플릿 이름은 색으로만 부르고, 색 자체는 2026년 실제 지원한 기업의 브랜드 컬러에서 가져왔다. */
 const CV_TEMPLATES = [
-  {id:'cv_mono', docType:'cv', name:'모노 블랙', category:'기본',
+  {id:'cv_mono', docType:'cv', name:'모노 블랙', category:'기본', calloutStyle:'plainline',
    colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#1A1A1A', surface:'#F4F4F5', line:'#D4D4D8'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'격식 있는 표준 이력서, 인사담당자 친화', characteristics:['제목 「이력서」 중앙 배치','좌측 항목명 + 우측 내용 2단','흑백 + 회색 보조만','업무 스킬 막대 게이지'],
    texture:'없음', layoutGuide:'상단 제목 아래 굵은 가로선, 좌측 증명사진과 우측 인적사항을 한 블록으로, 항목명은 좌측 열에 볼드로 고정하고 내용은 우측 열에 정렬, 섹션 사이는 얇은 가로선으로만 구분'},
-  {id:'cv_yellow', docType:'cv', name:'옐로우', category:'테크',
+  {id:'cv_yellow', docType:'cv', name:'옐로우', category:'테크', calloutStyle:'fill',
    colors:{bg:'#FFFFFF', text:'#191919', accent:'#FEE500', surface:'#FFFBE5', line:'#E4E4E7'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'IT 플랫폼 기업, 밝고 명확한 톤', characteristics:['항목명에 옐로우 배경 라벨','산세리프 통일','넉넉한 행간','스킬 게이지 옐로우'],
    texture:'없음', layoutGuide:'항목명을 옐로우 배경 라벨로 처리하고 글자는 검정으로, 강조색이 밝으므로 글자색은 항상 검정 유지, 구분선은 아주 얇게'},
-  {id:'cv_blue', docType:'cv', name:'블루', category:'금융',
+  {id:'cv_blue', docType:'cv', name:'블루', category:'금융', calloutStyle:'bar',
    colors:{bg:'#FFFFFF', text:'#191F28', accent:'#3182F6', surface:'#F2F7FF', line:'#E5E8EB'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'핀테크, 간결하고 신뢰감 있는 톤', characteristics:['항목명 좌측 정렬 + 강조색 세로 바','숫자 성과 볼드','여백 중심','스킬 게이지 블루'],
    texture:'없음', layoutGuide:'항목명 왼쪽에 강조색 세로 바 3pt, 인적사항은 라벨/값 2열 정렬, 경력의 기간은 우측 정렬로 흘려 맞춘다'},
-  {id:'cv_cobalt', docType:'cv', name:'코발트', category:'금융',
+  {id:'cv_cobalt', docType:'cv', name:'코발트', category:'금융', calloutStyle:'top',
    colors:{bg:'#FFFFFF', text:'#1B2A41', accent:'#0046FF', surface:'#EEF3FF', line:'#DDE2EA'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'증권·캐피탈, 보수적이고 단정한 톤', characteristics:['명조 제목 + 고딕 본문','항목명 위 얇은 강조선','과장 없는 여백','표는 가로선만'],
    texture:'없음', layoutGuide:'제목은 명조로 중앙 배치, 각 섹션 항목명 위에 강조색 얇은 선을 얹어 위계를 만들고 본문은 고딕으로 정렬'},
-  {id:'cv_silver', docType:'cv', name:'실버', category:'제조',
+  {id:'cv_silver', docType:'cv', name:'실버', category:'제조', calloutStyle:'fill',
    colors:{bg:'#FFFFFF', text:'#002C5F', accent:'#002C5F', surface:'#EEF1F4', line:'#C9D1D9'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'제조·모빌리티 대기업, 정돈된 기술 문서 톤', characteristics:['네이비 + 실버 그레이 2색','항목명 실버 배경 띠','정렬 엄격','스킬 게이지 네이비'],
    texture:'없음', layoutGuide:'항목명을 실버 그레이 배경 띠로 감싸고 내용은 흰 배경에, 네이비는 제목·항목명·게이지에만 써서 면적을 절제한다'},
-  {id:'cv_crimson', docType:'cv', name:'크림슨', category:'테크',
+  {id:'cv_crimson', docType:'cv', name:'크림슨', category:'테크', calloutStyle:'box',
    colors:{bg:'#FFFFFF', text:'#1F1F1F', accent:'#A50034', surface:'#FBF0F3', line:'#E3E3E3'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'SI·IT 서비스 기업, 선명하고 절제된 톤', characteristics:['크림슨 포인트 1색만','항목명 크림슨 볼드','얇은 구분선','핵심 수치 크림슨 강조'],
    texture:'없음', layoutGuide:'강조색은 항목명과 핵심 수치에만 쓰고 면으로 채우지 않는다, 구분선은 회색으로 유지'},
   /* 아래 4종은 Desktop/자기계발/템플릿/이력서템플릿 의 서식을 각각 유형화한 것 */
-  {id:'cv_ink', docType:'cv', name:'잉크', category:'서식', layout:'form',
+  {id:'cv_ink', docType:'cv', name:'잉크', category:'서식', calloutStyle:'label', layout:'form',
    colors:{bg:'#FFFFFF', text:'#111111', accent:'#111111', surface:'#F2F2F2', line:'#D9D9D9'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'공식 제출용 표준 서식, 관공서·공채', characteristics:['「이력서」 회색 + 이름 검정 좌상단','우상단 증명사진','항목명 / 라벨 / 값 3열 표','하단 사실확인 문구'],
    texture:'없음', layoutGuide:'좌상단에 「이력서」를 연회색 라이트체로, 그 아래 이름을 검정 대형 볼드로 겹쳐 배치하고 우상단에 증명사진. 각 섹션은 좌측 항목명 + 우측 표(라벨/값), 표의 각 행은 얇은 가로선으로만 구분하고 섹션 상단은 굵은 선. 맨 아래 굵은 선 위에 사실확인 문구를 우측 정렬'},
-  {id:'cv_gray', docType:'cv', name:'그레이', category:'2단', layout:'sidebar',
+  {id:'cv_gray', docType:'cv', name:'그레이', category:'2단', calloutStyle:'plainline', layout:'sidebar',
    colors:{bg:'#FFFFFF', text:'#3A3A3A', accent:'#6B7280', surface:'#EDEEF0', line:'#DCDEE2'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'영문 이력서, 디자이너·개발자 지원용', characteristics:['상단 회색 헤더에 원형 사진 + 대형 이름','좌측 좁은 컬럼 / 우측 넓은 컬럼','영문 대문자 섹션명 자간 넓게','컬럼 사이 세로 구분선'],
    texture:'없음', layoutGuide:'상단에 회색 배경 헤더 블록을 풀블리드로 두고 원형 증명사진과 이름·직무를 나란히. 본문은 좌측 34% (CONTACT·SKILLS·LANGUAGE) / 우측 66% (PROFILE·EXPERIENCE·EDUCATION) 2단으로 나누고 사이에 세로 구분선. 섹션명은 영문 대문자 + 자간 0.22em'},
-  {id:'cv_ash', docType:'cv', name:'애쉬', category:'2단', layout:'headerblock',
+  {id:'cv_ash', docType:'cv', name:'애쉬', category:'2단', calloutStyle:'fill', layout:'headerblock',
    colors:{bg:'#FFFFFF', text:'#2B2B2B', accent:'#8A8A8A', surface:'#E8E8E8', line:'#DDDDDD'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'신입 지원, 단정하고 여백 있는 톤', characteristics:['상단 회색 블록에 태그라인 + 「OOO 입니다」','우측 사각 증명사진','영문 대문자 섹션명 + 3열 중앙정렬 표','행 사이 얇은 선'],
    texture:'없음', layoutGuide:'상단 회색 블록에 한 줄 태그라인 → 이름(대형 볼드) + 「입니다」(가는 글씨) → 라벨/값 정보를 배치하고 우측에 사각 증명사진. 본문은 좌측에 영문 대문자 섹션명, 우측에 3열 중앙정렬 표(기관 / 내용 / 기간)'},
-  {id:'cv_beige', docType:'cv', name:'베이지', category:'서식', layout:'elegant',
+  {id:'cv_beige', docType:'cv', name:'베이지', category:'서식', calloutStyle:'top', layout:'elegant',
    colors:{bg:'#FFFFFF', text:'#3B322C', accent:'#A89078', surface:'#E9E1D9', line:'#DED5CB'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'차분하고 우아한 톤, 디자인·기획 직군', characteristics:['상단 베이지 띠에 세리프 「이력서」','원형 사진이 띠에 걸치게','섹션마다 굵은 상단선 + 3열 표','하단 2단 분할(언어·자격증)'],
    texture:'없음', layoutGuide:'상단 베이지 띠에 세리프로 「이력서」를 크게, 원형 증명사진을 띠 경계에 걸치게 우측 배치. 각 섹션은 제목 아래 강조색 굵은 상단선 + 3열 표. 마지막은 언어 능력 / 자격증 2단 분할'},
   /* 아래 3종 — "AI가 만든 템플릿" 티를 벗기려고 넣은 개성 서식.
      대칭·균등 카드 대신 비대칭 여백, 굵기 다른 규칙선, 점선 리더, 괘선 서식을 쓴다. */
-  {id:'cv_editorial', docType:'cv', name:'에디토리얼', category:'개성', layout:'editorial', photo:false,
+  {id:'cv_editorial', docType:'cv', name:'에디토리얼', category:'개성', calloutStyle:'plainline', layout:'editorial', photo:false,
    colors:{bg:'#FDFCFA', text:'#1A1815', accent:'#8C2F1F', surface:'#F4F1EA', line:'#DCD7CC'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'문예지·전시 도록의 지면, 편집 디자인', characteristics:['좌측 30%를 비운 비대칭 지면','항목명을 우측 정렬 측주로','대형 세리프 이름','좁은 행폭으로 가독성'],
    texture:'없음', layoutGuide:'좌측 30%를 측주 영역으로 비우고 우측 70%에만 본문을 앉힌다. 두 영역 사이에 얇은 세로선 1개. 이름은 세리프로 지면을 압도할 만큼 크게, 그 아래 굵은 선과 얇은 선을 겹쳐 긋는다. 항목명은 측주에 대문자 소자로 우측 정렬'},
-  {id:'cv_press', docType:'cv', name:'활판', category:'개성', layout:'letterpress',
+  {id:'cv_press', docType:'cv', name:'활판', category:'개성', calloutStyle:'box', layout:'letterpress',
    colors:{bg:'#F7F3EA', text:'#2A2620', accent:'#7A6A4A', surface:'#EFE9DC', line:'#D9D1BF'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'활판 인쇄물, 오래된 증서', characteristics:['굵기 다른 규칙선을 겹쳐 사용','항목을 점선 리더로 연결','대문자 자간 넓은 섹션명','하단 날인 자리'],
    texture:'미세 종이 질감', layoutGuide:'제목은 굵은 선과 얇은 선 사이에 자간을 크게 벌려 중앙 배치. 각 항목은 좌측 내용과 우측 연도를 점선 리더(······)로 연결한다. 섹션명은 좌우 짧은 선으로 감싸고 자간을 넓힌다. 하단 우측에 날인 자리(점선 원)'},
-  {id:'cv_type', docType:'cv', name:'타이프', category:'개성', layout:'typewriter',
+  {id:'cv_type', docType:'cv', name:'타이프', category:'개성', calloutStyle:'label', layout:'typewriter',
    colors:{bg:'#FBFAF7', text:'#24211C', accent:'#4A4A4A', surface:'#F0EEE9', line:'#B8B4AC'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'관공서 괘선 서식, 타이프라이터 서류', characteristics:['모든 칸에 실선 괘선','모노스페이스 전면 사용','섹션명은 검정 띠에 흰 글자','하단 날짜·서명란'],
    texture:'없음', layoutGuide:'전체를 모노스페이스로 조판하고 인적사항·학력·경력을 실선 괘선 표로 구획한다. 라벨 칸은 연회색 배경, 섹션명은 검정 배경 띠에 흰 글자. 하단에 사실확인 문구와 날짜, 서명란 밑줄'},
-  {id:'cv_olive', docType:'cv', name:'올리브', category:'개성', layout:'elegant',
+  {id:'cv_olive', docType:'cv', name:'올리브', category:'개성', calloutStyle:'top', layout:'elegant',
    colors:{bg:'#FFFFFF', text:'#2E3327', accent:'#6E7A4F', surface:'#EBEEE2', line:'#DCE0D0'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'차분하고 단정한 톤, 브랜드·콘텐츠 직군', characteristics:['상단 올리브 띠에 세리프 「이력서」','원형 사진이 띠에 걸치게','섹션마다 강조색 굵은 상단선','하단 2단 분할(언어·자격증)'],
    texture:'없음', layoutGuide:'상단 올리브 띠에 세리프로 「이력서」를 크게, 원형 증명사진을 띠 경계에 걸치게 우측 배치. 각 섹션은 제목 아래 강조색 굵은 상단선 + 3열 표. 마지막은 언어 능력 / 자격증 2단 분할'},
@@ -189,45 +208,45 @@ const CV_TEMPLATES = [
    실제 사용 중인 A4 포트폴리오 구조를 따른다 — 이름+Portfolio 헤더 / 우측 연락처·링크 →
    인트로 박스(좌측 강조 세로바) → 3분할 강점 카드 → 경력 표 → 사이드 프로젝트 + 기술 태그 칩 → 푸터. */
 const FOLIO_TEMPLATES = [
-  {id:'fo_sky', docType:'folio', name:'스카이', category:'기본',
+  {id:'fo_sky', docType:'folio', name:'스카이', category:'기본', calloutStyle:'bar',
    colors:{bg:'#FFFFFF', text:'#1F2937', accent:'#2563EB', surface:'#F1F5FB', line:'#E3E8EF'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'PM 포트폴리오, 담백한 웹 문서 톤', characteristics:['인트로 박스에 강조색 좌측 세로 바','3분할 강점 카드','경력은 표로 정리','기술 스택 태그 칩'],
    texture:'없음', layoutGuide:'상단에 이름+Portfolio를 크게, 우측에 연락처·링크를 작게 우측 정렬. 굵은 가로선으로 헤더를 끊고, 섹션 제목마다 얇은 밑선. 태그는 연한 강조색 배경의 작은 칩으로'},
-  {id:'fo_black', docType:'folio', name:'블랙', category:'럭셔리',
+  {id:'fo_black', docType:'folio', name:'블랙', category:'럭셔리', calloutStyle:'box',
    colors:{bg:'#FFFFFF', text:'#111111', accent:'#C6A87C', surface:'#F7F5F1', line:'#E0DCD4'}, fonts:{title:'Playfair Display', body:'Pretendard'},
    mood:'뷰티·럭셔리 브랜드, 절제된 고급감', characteristics:['블랙 + 샴페인 골드 2색','세리프 대형 이름','얇은 골드 헤어라인','카드는 테두리만'],
    texture:'없음', layoutGuide:'이름은 세리프로 크게, 골드는 헤어라인과 태그 테두리에만 쓴다. 카드는 배경 면 없이 얇은 테두리로만 구획해 여백을 살린다'},
-  {id:'fo_prism', docType:'folio', name:'블루', category:'테크',
+  {id:'fo_prism', docType:'folio', name:'블루', category:'테크', calloutStyle:'fill',
    colors:{bg:'#FFFFFF', text:'#202124', accent:'#1A73E8', surface:'#F1F3F4', line:'#DADCE0'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'글로벌 테크 기업, 밝고 기능적인 톤', characteristics:['블루 단색 포인트','둥근 모서리 카드','섹션 제목 좌측 정렬','태그 칩 연블루'],
    texture:'없음', layoutGuide:'강조는 블루 한 색으로만 통일하고 장식 바는 넣지 않는다. 카드 모서리는 8px 라운드로 부드럽게'},
-  {id:'fo_purple', docType:'folio', name:'퍼플', category:'커머스',
+  {id:'fo_purple', docType:'folio', name:'퍼플', category:'커머스', calloutStyle:'fill',
    colors:{bg:'#FFFFFF', text:'#221E2B', accent:'#5F0080', surface:'#F6F1F9', line:'#E5DEEA'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'커머스 플랫폼, 선명한 브랜드 컬러', characteristics:['딥 퍼플 단색 포인트','인트로 박스 퍼플 좌측 바','표 헤더 퍼플','태그 칩 연퍼플'],
    texture:'없음', layoutGuide:'퍼플은 섹션 제목·표 헤더·태그에만 쓰고 본문은 검정 유지. 표 헤더는 퍼플 배경 + 흰 글자'},
-  {id:'fo_rainbow', docType:'folio', name:'레인보우', category:'커머스',
+  {id:'fo_rainbow', docType:'folio', name:'레인보우', category:'커머스', calloutStyle:'top',
    colors:{bg:'#FFFFFF', text:'#212121', accent:'#E52528', surface:'#FFF4F4', line:'#E8E8E8'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'이커머스·물류 플랫폼, 활기 있고 직관적인 톤', characteristics:['헤더 아래 무지개 얇은 바','레드 포인트','성과 숫자 크게','태그 칩 레드 테두리'],
    texture:'없음', layoutGuide:'헤더 아래에 무지개 그라데이션 얇은 바(2pt)를 한 줄만 넣고, 나머지 강조는 레드 단색으로 통일한다. 성과 숫자는 본문보다 1.5배 크게'},
   /* 아래 3종은 이력서와 같은 서식 계열을 포트폴리오에 적용한 것 */
-  {id:'fo_charcoal', docType:'folio', name:'차콜', category:'2단', layout:'sidebar',
+  {id:'fo_charcoal', docType:'folio', name:'차콜', category:'2단', calloutStyle:'plainline', layout:'sidebar',
    colors:{bg:'#FFFFFF', text:'#2E3033', accent:'#4B5157', surface:'#EDEEEF', line:'#DCDEE0'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'영문 이력서형 포트폴리오, 담백한 실무 톤', characteristics:['상단 헤더에 원형 사진 + 이름','좌측 좁은 컬럼 / 우측 넓은 컬럼','영문 대문자 섹션명 자간 넓게','프로젝트는 표로'],
    texture:'없음', layoutGuide:'상단 회색 헤더 블록을 풀블리드로 두고 원형 사진과 이름·태그라인을 나란히. 본문은 좌측 33%(CONTACT·STRENGTHS·TOOLS) / 우측 67%(ABOUT·PROJECTS·SELECTED) 2단으로 나누고 사이에 세로 구분선'},
-  {id:'fo_ivory', docType:'folio', name:'아이보리', category:'기본', layout:'headerblock',
+  {id:'fo_ivory', docType:'folio', name:'아이보리', category:'기본', calloutStyle:'top', layout:'headerblock',
    colors:{bg:'#FFFFFF', text:'#3A342C', accent:'#8C7A5F', surface:'#F2EDE4', line:'#E2DACD'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'차분한 종이 톤, 기획·운영 직군', characteristics:['상단 아이보리 블록에 태그라인 + 이름','우측 사각 사진','영문 대문자 섹션명 + 좌측 고정 열','프로젝트 표 가운데 정렬'],
    texture:'없음', layoutGuide:'상단 아이보리 블록에 태그라인 → 이름 → 링크를 배치하고 우측에 사각 사진. 본문은 좌측에 영문 대문자 섹션명, 우측에 내용을 두는 2단 정렬'},
-  {id:'fo_olive', docType:'folio', name:'올리브', category:'럭셔리', layout:'elegant',
+  {id:'fo_olive', docType:'folio', name:'올리브', category:'럭셔리', calloutStyle:'quote', layout:'elegant',
    colors:{bg:'#FFFFFF', text:'#2E3327', accent:'#6E7A4F', surface:'#EBEEE2', line:'#DCE0D0'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'차분하고 단정한 톤, 브랜드·콘텐츠 직군', characteristics:['상단 띠에 세리프 Portfolio','원형 사진이 띠에 걸치게','섹션마다 강조색 굵은 상단선','하단 2단 분할(강점·도구)'],
    texture:'없음', layoutGuide:'상단 올리브 띠에 세리프로 Portfolio를 크게, 원형 사진을 띠 경계에 걸치게 우측 배치. 각 섹션은 제목 아래 강조색 굵은 상단선. 마지막은 강점 / 도구 2단 분할'},
   /* 아래 2종 — 편집 지면 감각의 개성 서식 */
-  {id:'fo_margin', docType:'folio', name:'마지널', category:'개성', layout:'marginalia',
+  {id:'fo_margin', docType:'folio', name:'마지널', category:'개성', calloutStyle:'plainline', layout:'marginalia',
    colors:{bg:'#FFFEFB', text:'#1F1D1A', accent:'#3D5A4C', surface:'#F1F3EF', line:'#DDDCD6'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'전시 도록·리서치 노트의 측주 지면', characteristics:['좌측 24%를 측주로 비움','섹션 번호를 크게 흘려 배치','대문자 소자 라벨','좁은 행폭 본문'],
    texture:'없음', layoutGuide:'좌측 24%를 측주 영역으로 두고 섹션 번호를 아주 크게 연한 강조색으로 놓는다. 그 아래 대문자 소자 라벨과 연도 주석. 우측 본문은 세로선으로 구분하고 행폭을 92% 이내로 좁게 유지'},
-  {id:'fo_mag', docType:'folio', name:'매거진', category:'개성', layout:'magazine',
+  {id:'fo_mag', docType:'folio', name:'매거진', category:'개성', calloutStyle:'quote', layout:'magazine',
    colors:{bg:'#FFFFFF', text:'#141414', accent:'#A8341F', surface:'#F5F2F0', line:'#E0DCD9'}, fonts:{title:'Playfair Display', body:'Pretendard'},
    mood:'잡지 피처 기사 지면', characteristics:['전폭 대형 세리프 이름','드롭캡으로 시작하는 인트로','2단 컬럼 본문','중앙 풀쿼트'],
    texture:'없음', layoutGuide:'상단에 이름을 지면 폭 전체로 아주 크게, 아래 굵은 선으로 끊는다. 인트로 첫 글자는 드롭캡(본문 3.5배, 강조색)으로 3줄 높이. 본문은 2단 컬럼. 중간에 좌우 여백을 크게 준 중앙 정렬 풀쿼트를 이탤릭 세리프로 넣는다'},
@@ -602,6 +621,19 @@ ${[
     return `제목은 장식 없이 크기(본문의 1.6배)와 위쪽 여백(본문 1.5줄)으로만 위계를 만든다. **세로 바·밑줄·배경 띠를 붙이지 않는다**`;
   })();
 
+  /* 요약·인용 박스 표기 — 렌더러(calloutBox)와 같은 값을 읽어 프롬프트에 적는다 */
+  const calloutSpec = ({
+    box:       `얇은 테두리(0.75pt, ${P.line})만 두르고 배경은 칠하지 않는다`,
+    fill:      `${P.surface} 연한 배경 면만 쓰고 테두리·세로 바는 넣지 않는다 (모서리 라운드 6px)`,
+    icon:      `좌측에 원형 아이콘 자리(지름 8mm, ${P.accent} 얇은 테두리)를 두고 우측에 내용, 전체는 ${P.surface} 연한 배경`,
+    highlight: `박스를 만들지 않는다. 제목 글자에만 ${mixHex(P.accent, P.bg, 0.22)} 형광펜 배경을 깔고 본문은 지면 위에 그대로 쓴다`,
+    quote:     `박스 대신 좌측에 큰 따옴표(본문 3배 크기, 연한 강조색)를 두고 본문은 이탤릭으로, 출처는 아래에 작게`,
+    top:       `상단에 ${P.accent} 굵은 선(2pt)만 긋고 그 아래 내용 — 배경·테두리 없음`,
+    label:     `좌측 26% 라벨 칸(${P.surface} 배경) + 우측 내용 칸으로 나눈 표 형태, 전체 실선 테두리`,
+    plainline: `위아래 얇은 가로선(0.5pt)만 두고 배경·세로 바는 넣지 않는다`,
+    bar:       `좌측 ${P.accent} 굵은 세로 바(4pt) + ${P.surface} 연한 배경`,
+  })[t.calloutStyle || 'bar'];
+
   const colorBlock = `━━━ 컬러 시스템 — 10색 (아래 HEX만 정확히 사용) ━━━
 ① 본문 배경: ${P.bg}
 ② 본문 텍스트: ${P.text}
@@ -708,6 +740,11 @@ ${fontBlock}
 • 표 셀 안 줄간격은 140%, 셀 안쪽 여백은 상하 1.5mm 이상
 • 빈 줄로 여백을 만들지 말고 문단 간격 값으로 처리한다
 
+━━━ 요약·인용 박스 (한 가지 표기로 통일) ━━━
+• 핵심 요약·인용·안내 박스는 ${calloutSpec}
+• 문서 전체에서 이 표기 하나만 쓴다 — 박스마다 다른 스타일을 섞지 않는다
+• 지정된 것 외의 장식(그림자·둥근 말풍선·아이콘 남발)을 더하지 않는다
+
 ${tableBlock}${codeNote}${bubbleNote}${diagNote}
 
 ${moodBlock}
@@ -759,6 +796,11 @@ ${fontBlock}
 • 본문·값: "${f.body}" Regular 10~10.5pt, 줄간격 155~165%
 • 보조 정보(기관·기간·분류): "${f.body}" 8.5~9pt, ${capColor} 색
 • 강조: 회사명·자격명·성과 수치만 Bold, 밑줄·형광펜 금지
+
+━━━ 요약·인용 박스 (한 가지 표기로 통일) ━━━
+• 핵심 요약·인용·안내 박스는 ${calloutSpec}
+• 문서 전체에서 이 표기 하나만 쓴다 — 박스마다 다른 스타일을 섞지 않는다
+• 지정된 것 외의 장식(그림자·둥근 말풍선·아이콘 남발)을 더하지 않는다
 
 ${tableBlock}
 
@@ -820,6 +862,11 @@ ${fontBlock}
 • 본문: "${f.body}" Regular 10~10.5pt, 줄간격 160%
 • 태그·푸터·보조 정보: "${f.body}" 8~9pt, ${capColor} 색
 
+━━━ 요약·인용 박스 (한 가지 표기로 통일) ━━━
+• 핵심 요약·인용·안내 박스는 ${calloutSpec}
+• 문서 전체에서 이 표기 하나만 쓴다 — 박스마다 다른 스타일을 섞지 않는다
+• 지정된 것 외의 장식(그림자·둥근 말풍선·아이콘 남발)을 더하지 않는다
+
 ${tableBlock}
 
 ${moodBlock}
@@ -871,6 +918,14 @@ const VOLUMES = {
   ppt:    [['auto','자동 — 내용 분량에 맞춰 AI가 판단 (권장)'],['brief','짧게 — 5~8장'],['standard','보통 — 10~15장'],['full','길게 — 18~30장']],
   report: [['auto','자동 — 내용 분량에 맞춰 AI가 판단 (권장)'],['brief','1~2장 — 표지·목차 없이 본문만'],['standard','3~8장 — 표지 + 본문'],['full','9장 이상 — 표지·목차·간지 전체']],
 };
+const CALLOUTS = [['bar','좌측 굵은 바 + 연한 배경'],['fill','연한 배경 면만'],['box','얇은 테두리만'],
+  ['top','상단 굵은 선만'],['icon','좌측 아이콘 + 연한 배경'],['highlight','제목만 형광펜'],
+  ['quote','큰 따옴표 인용구'],['label','좌측 라벨칸 + 우측 내용'],['plainline','위아래 선만 (박스 없음)']];
+function calloutSelect(el, v){
+  return `<label style="margin-top:10px">요약·인용 박스</label><select name="${el.id}_callout">`
+    + CALLOUTS.map(([k, lb]) => `<option value="${k}"${(v || 'bar') === k ? ' selected' : ''}>${lb}</option>`).join('')
+    + '</select>';
+}
 function volSelect(el, docType, v){
   const list = VOLUMES[docType]; if (!list) return '';
   return `<label>분량</label><select name="${el.id}_volume">`
@@ -886,7 +941,7 @@ function renderDocOptions(el, docType, t){
         <label class="opt"><input type="radio" name="${el.id}_structure" value="cover" ${v === 'cover' ? 'checked' : ''}> 커버페이지 + 목차 분리</label>
         <label class="opt"><input type="radio" name="${el.id}_structure" value="inline" ${v === 'inline' ? 'checked' : ''}> 제목 아래 바로 본문</label>
       </div>
-      ${volSelect(el, 'report', t && t.volume)}`;
+      ${volSelect(el, 'report', t && t.volume)}${calloutSelect(el, t && t.calloutStyle)}`;
   } else if (docType === 'ppt'){
     el.hidden = false;
     el.innerHTML = volSelect(el, 'ppt', t && t.volume);
@@ -903,7 +958,7 @@ function renderDocOptions(el, docType, t){
       <div class="opt-row">
         <label class="opt"><input type="radio" name="${el.id}_career" value="table" ${cs === 'table' ? 'checked' : ''}> 표로 정리</label>
         <label class="opt"><input type="radio" name="${el.id}_career" value="bullet" ${cs === 'bullet' ? 'checked' : ''}> 불릿으로 나열</label>
-      </div>` : '');
+      </div>` : '') + calloutSelect(el, t && t.calloutStyle);
   } else {
     el.hidden = true; el.innerHTML = '';
   }
@@ -911,6 +966,8 @@ function renderDocOptions(el, docType, t){
 function readDocOptions(el, docType, target){
   const vs = el.querySelector(`select[name="${el.id}_volume"]`);
   if (vs) target.volume = vs.value;
+  const cs2 = el.querySelector(`select[name="${el.id}_callout"]`);
+  if (cs2) target.calloutStyle = cs2.value;
   if (docType === 'report'){
     const r = el.querySelector(`input[name="${el.id}_structure"]:checked`);
     if (r) target.structure = r.value;
@@ -1636,6 +1693,18 @@ function folioPageHTML(t, P){
       <div class="pv-tr head" style="background:${P.accent};color:${headTxt}">${F.projHead.map(c => `<span>${c}</span>`).join('')}</div>
       ${F.projRows.map(r => `<div class="pv-tr body" style="color:${P.text};border-color:${P.line}">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('')}
     </div>`;
+  // 인트로 박스도 콜아웃 스타일 체계를 따른다 (전부 좌측 바면 다 똑같아 보인다)
+  const introBox = (txt) => {
+    const st = t.calloutStyle || 'bar';
+    const base = `font-size:2.3cqw;line-height:1.65;color:${P.text};${bf}`;
+    if (st === 'box')       return `<div style="border:1px solid ${P.line};padding:1.8cqw 2.2cqw;margin-top:2.4cqw;${base}">${txt}</div>`;
+    if (st === 'fill')      return `<div style="background:${P.surface};padding:1.8cqw 2.2cqw;margin-top:2.4cqw;border-radius:1.2cqw;${base}">${txt}</div>`;
+    if (st === 'top')       return `<div style="border-top:0.5cqw solid ${P.accent};padding-top:1.4cqw;margin-top:2.4cqw;${base}">${txt}</div>`;
+    if (st === 'quote')     return `<div style="display:flex;gap:1.8cqw;margin-top:2.4cqw"><span style="${tf};font-size:6cqw;line-height:0.75;color:${mixHex(P.accent, P.bg, 0.55)}">"</span><span style="${base};font-style:italic">${txt}</span></div>`;
+    if (st === 'plainline') return `<div style="margin-top:2.4cqw;padding:1.4cqw 0;border-top:1px solid ${P.line};border-bottom:1px solid ${P.line};${base}">${txt}</div>`;
+    if (st === 'highlight') return `<div style="margin-top:2.4cqw;${base};border-left:none">${txt}</div>`;
+    return `<div style="background:${cardOutline ? 'transparent' : P.surface};border-left:0.8cqw solid ${P.accent};padding:1.8cqw 2.2cqw;margin-top:2.4cqw;${base}">${txt}</div>`;
+  };
   const foot = () => `<div style="margin-top:auto;display:flex;justify-content:space-between;padding-top:2cqw;font-size:2cqw;color:${cap};${bf}"><span>${F.links[0]}</span><span>${F.footer}</span></div>`;
   // 포트폴리오는 사진 없음이 기본 — t.photo가 켜져 있을 때만 그린다
   const photo = (w, shape) => !t.photo ? ''
@@ -1808,7 +1877,7 @@ function folioPageHTML(t, P){
     </div>
     <div style="height:0.5cqw;background:${P.text};margin-top:1.6cqw"></div>
     ${topBar}
-    <div style="background:${cardOutline ? 'transparent' : P.surface};border-left:0.8cqw solid ${P.accent};padding:1.8cqw 2.2cqw;margin-top:2.4cqw;font-size:2.3cqw;line-height:1.6;color:${P.text};${bf}">${F.intro}</div>
+    ${introBox(F.intro)}
     <div style="display:flex;gap:2cqw;margin-top:2.4cqw">
       ${F.cards.map(([h2, d]) => card(`<div style="${tf};font-weight:700;font-size:2.4cqw;color:${P.text}">${h2}</div>
          <div style="font-size:2cqw;line-height:1.5;color:${cap};margin-top:0.8cqw;${bf}">${d}</div>`, true)).join('')}
@@ -1902,11 +1971,48 @@ function pageHTML(t, kind){
       S.chart.bars.map((v, i) => `<span style="flex:1;height:${v}%;background:${i === 1 ? P.accent : (i === 3 ? P.accent2 : mixHex(P.line, P.bg, 0.75))};border-radius:0.6cqw 0.6cqw 0 0"></span>`).join('')
     }</div><div style="font-size:2.2cqw;color:${cap};margin-top:1cqw;${bf}">${SAMPLE.chart.cap}</div>`;
   };
-  const callout = `
-    <div style="background:${P.surface};border-left:0.9cqw solid ${P.accent};padding:2.2cqw 2.8cqw;margin-top:3cqw;border-radius:0.6cqw">
-      <div style="font-size:2.6cqw;font-weight:700;color:${P.text};${bf}">${SAMPLE.calloutTitle}</div>
-      <div style="font-size:2.4cqw;color:${P.text};opacity:.85;line-height:1.55;margin-top:0.8cqw;${bf}">${SAMPLE.calloutBody}</div>
-    </div>`;
+  /* 요약·인용 박스 — 전부 "좌측 굵은 바 + 연한 배경"이면 어느 템플릿을 봐도 똑같아 보인다.
+     8가지로 나누고 템플릿마다 다르게 쓰며, 상세 화면에서 바꿀 수도 있게 한다. */
+  const calloutBox = (style) => {
+    const T = SAMPLE.calloutTitle, B = SAMPLE.calloutBody;
+    const ttl = `font-size:2.6cqw;font-weight:700;color:${P.text};${bf}`;
+    const bdy = `font-size:2.4cqw;color:${P.text};opacity:.88;line-height:1.6;${bf}`;
+    switch (style){
+      case 'box':        // 얇은 테두리만 — 배경 없음
+        return `<div style="border:1px solid ${P.line};padding:2cqw 2.6cqw;margin-top:3cqw">
+          <div style="${ttl}">${T}</div><div style="${bdy};margin-top:0.7cqw">${B}</div></div>`;
+      case 'fill':       // 연한 배경 면만 — 바 없음, 라운드
+        return `<div style="background:${P.surface};padding:2.2cqw 2.8cqw;margin-top:3cqw;border-radius:1.2cqw">
+          <div style="${ttl}">${T}</div><div style="${bdy};margin-top:0.7cqw">${B}</div></div>`;
+      case 'icon':       // 좌측 아이콘 자리 + 연한 배경 (안내문 스타일)
+        return `<div style="display:flex;gap:2.2cqw;align-items:flex-start;background:${P.surface};padding:2cqw 2.4cqw;margin-top:3cqw;border-radius:0.6cqw">
+          <span style="width:5cqw;height:5cqw;flex-shrink:0;border:1.5px solid ${P.accent};border-radius:50%;display:flex;align-items:center;justify-content:center;color:${P.accent};font-size:2.8cqw;${tf};font-weight:700">i</span>
+          <span><span style="${ttl}">${T}</span><div style="${bdy};margin-top:0.4cqw">${B}</div></span></div>`;
+      case 'highlight':  // 형광펜 — 제목에만 배경, 본문은 지면 위에
+        return `<div style="margin-top:3cqw">
+          <span style="${ttl};background:${mixHex(P.accent, P.bg, 0.22)};padding:0.3cqw 1cqw">${T}</span>
+          <div style="${bdy};margin-top:1cqw">${B}</div></div>`;
+      case 'quote':      // 큰 따옴표 + 이탤릭, 면 없음
+        return `<div style="display:flex;gap:2cqw;margin-top:3cqw;padding-left:1cqw">
+          <span style="${tf};font-size:7cqw;line-height:0.75;color:${mixHex(P.accent, P.bg, 0.55)}">"</span>
+          <span><div style="${bdy};font-style:italic;font-size:2.6cqw">${B}</div>
+          <div style="font-size:2.1cqw;color:${cap};margin-top:0.6cqw;${bf}">— ${T}</div></span></div>`;
+      case 'top':        // 상단 굵은 선만
+        return `<div style="border-top:0.5cqw solid ${P.accent};padding-top:1.4cqw;margin-top:3cqw">
+          <div style="${ttl}">${T}</div><div style="${bdy};margin-top:0.6cqw">${B}</div></div>`;
+      case 'label':      // 좌측 라벨 칸 + 우측 내용 (표 서식형)
+        return `<div style="display:flex;margin-top:3cqw;border:1px solid ${P.line}">
+          <div style="width:26%;flex-shrink:0;background:${P.surface};padding:1.6cqw;border-right:1px solid ${P.line};${ttl};font-size:2.3cqw">${T}</div>
+          <div style="flex:1;padding:1.6cqw 2cqw;${bdy}">${B}</div></div>`;
+      case 'plainline':  // 박스 없이 볼드 라벨 + 문단, 위아래 얇은 선
+        return `<div style="margin-top:3cqw;padding:1.4cqw 0;border-top:1px solid ${P.line};border-bottom:1px solid ${P.line}">
+          <div style="${ttl};font-size:2.4cqw">${T}</div><div style="${bdy};margin-top:0.5cqw">${B}</div></div>`;
+      default:           // bar — 좌측 굵은 바 + 연한 배경 (기존)
+        return `<div style="background:${P.surface};border-left:0.9cqw solid ${P.accent};padding:2.2cqw 2.8cqw;margin-top:3cqw;border-radius:0.6cqw">
+          <div style="${ttl}">${T}</div><div style="${bdy};margin-top:0.8cqw">${B}</div></div>`;
+    }
+  };
+  const callout = calloutBox(t.calloutStyle || 'bar');
   const codeBlock = `
     <div style="background:${mixHex(P.text, P.bg, 0.06)};border:1px solid ${P.line};border-radius:1cqw;padding:2.4cqw 2.8cqw;margin-top:3cqw;font-family:ui-monospace,Menlo,monospace;font-size:2.4cqw;line-height:1.75">
       <div style="color:${cap}">1&nbsp;&nbsp;<span style="color:${P.accent}">const</span> <span style="color:${P.text}">deck</span> = <span style="color:${P.accent2}">buildSlides</span>(<span style="color:${P.text}">data</span>)</div>
