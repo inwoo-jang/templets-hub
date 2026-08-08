@@ -135,6 +135,21 @@ const REPORT_TEMPLATES = [
    colors:{bg:'#FFFFFF', text:'#1A1A1A', accent:'#1B3FD1', surface:'#FCE7F1', line:'#E8C9DA'}, fonts:{title:'Pretendard', body:'Pretendard'},
    mood:'사내 공지·메모, 밝고 친근한 기업 톤', characteristics:['상단 컬러 배너에 대형 제목','수신·발신·제목 라벨 표','라벨 셀은 연분홍 배경','본문은 불릿 공지 형식'],
    texture:'없음', layoutGuide:'최상단에 강조색 배너를 가로로 두고 그 안에 대형 제목을 넣는다. 그 아래 「일자 / 수신 / 발신 / 제목」 4행 라벨 표를 두되 라벨 셀만 연분홍 배경으로 칠하고 값 셀은 흰 배경에 아래 얇은 선만. 본문은 인사말 → 불릿 공지 → 맺음말 순서로 서술한다'},
+  /* 아래 3종 — 첨부 견본 2차분(서신·린캔버스·마케팅 전략)의 서식을 옮긴 것.
+     기존 보고서가 네이비·그레이에 몰려 있어 색을 밝은 쪽으로 벌렸다. */
+  {id:'rp_letter', docType:'report', name:'레터', category:'실무', calloutStyle:'plainline', bodyStyle:'letter', structure:'inline',
+   colors:{bg:'#FFFFFF', text:'#2B2F36', accent:'#5B84B1', surface:'#EEF3F8', line:'#D5DEE7'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
+   mood:'공식 서신·통지문, 격식 있는 대외 문서', characteristics:['좌상단 세리프 이탤릭 발신인','우상단 자간 넓힌 문서명','수신 블록 / 우측 일자','하단 3분할 연락처 줄'],
+   texture:'없음', layoutGuide:'좌상단에 발신인 이름을 세리프 이탤릭 대형으로, 같은 줄 우측 끝에 문서명을 자간 0.24em 대문자로 놓고 그 아래 얇은 강조색 가로선을 긋는다. 아래에 수신처(세리프 이탤릭 볼드)와 우측 정렬 일자를 나란히 두고, 본문은 인사말 → 서술형 문단 3개 → 맺음말 → 서명 순으로 이어간다. 문단 행폭은 92% 이내로 좁게 유지하고, 지면 맨 아래는 부서·작성자·일자를 3분할해 각 칸 위에 얇은 선을 긋는다'},
+  {id:'rp_rose', docType:'report', name:'로즈', category:'개성', calloutStyle:'quote', bodyStyle:'twocol',
+   colors:{bg:'#FFFFFF', text:'#2E2126', accent:'#A85277', surface:'#FAEEF3', line:'#E7D3DC', sectionBg:'#FAEEF3', sectionText:'#7C3554'}, fonts:{title:'Noto Serif KR', body:'Pretendard'},
+   coverFill:{mode:'band', side:'top', ratio:28, color:'#A85277', text:'#FDF6F0'},
+   mood:'워크북·캔버스형 기획 문서, 부드러운 브랜드 톤', characteristics:['상단 로즈 밴드 + 대형 세리프 제목','섹션 제목은 세리프 이탤릭','제목 아래 얇은 선으로 구획','본문 2단 + 드롭캡'],
+   texture:'없음', layoutGuide:'표지 상단 28%를 로즈 밴드로 채우고 제목은 세리프로 크게, 두 번째 줄은 이탤릭에 반투명으로 겹쳐 쓴다. 섹션 제목은 세리프 이탤릭으로 쓰고 바로 아래 얇은 선을 그어 구획하며, 본문은 2단 컬럼에 첫 문단 드롭캡으로 시작한다. 로즈는 밴드·제목·드롭캡에만 쓰고 본문 글자는 검정을 유지'},
+  {id:'rp_amber', docType:'report', name:'앰버', category:'비즈니스', calloutStyle:'icon', bodyStyle:'default', tableStyle:'ruled',
+   colors:{bg:'#FFFFFF', text:'#2B2620', accent:'#D97B22', surface:'#FDF2E4', line:'#E6D8C4', coverBg:'#FDF8F0', coverText:'#2B2620', sectionBg:'#FDF2E4', sectionText:'#8A4E12'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'마케팅 전략 문서, 밝은 크림 톤 기업 자료', characteristics:['크림 표지에 2색 대형 제목','대문자 소자 라벨 + 넓은 자간','항목별 파스텔 셀로 구분한 표','원형 차트 + 캡션 세트'],
+   texture:'없음', layoutGuide:'표지는 크림 배경에 제목을 두 단어로 끊어 앞은 검정, 뒤는 앰버로 쓴다. 섹션 제목 위에는 대문자 소자 라벨을 자간 0.3em으로 얹는다. 표는 좌측 항목 열에만 연한 파스텔 색을 항목마다 바꿔 칠하고 나머지 셀은 흰 배경 + 실선 테두리. 지표는 원형 차트로 그리고 아래에 회색 소자 캡션을 붙인다'},
 ];
 
 
@@ -202,6 +217,24 @@ const CV_TEMPLATES = [
    colors:{bg:'#FFFFFF', text:'#2E3327', accent:'#6E7A4F', surface:'#EBEEE2', line:'#DCE0D0'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
    mood:'차분하고 단정한 톤, 브랜드·콘텐츠 직군', characteristics:['상단 올리브 띠에 세리프 「이력서」','원형 사진이 띠에 걸치게','섹션마다 강조색 굵은 상단선','하단 2단 분할(언어·자격증)'],
    texture:'없음', layoutGuide:'상단 올리브 띠에 세리프로 「이력서」를 크게, 원형 증명사진을 띠 경계에 걸치게 우측 배치. 각 섹션은 제목 아래 강조색 굵은 상단선 + 3열 표. 마지막은 언어 능력 / 자격증 2단 분할'},
+  /* 아래 4종 — 첨부 견본의 밝은 컬러 서식을 옮긴 것.
+     기존 14종이 무채색·저채도에 몰려 있어 색과 서식을 함께 벌렸다. */
+  {id:'cv_azure', docType:'cv', name:'하늘', category:'개성', calloutStyle:'fill', layout:'numbered',
+   colors:{bg:'#FFFFFF', text:'#1B2233', accent:'#3E63DD', surface:'#E7EDFC', line:'#DDE3F0'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'디자인·크리에이티브 직군, 밝고 선명한 자기소개', characteristics:['상단 연하늘 블록에 원형 사진 + 태그라인','섹션마다 01·02·03·04 번호','스킬은 도넛 게이지 3개','정보는 원형 불릿 2열'],
+   texture:'없음', layoutGuide:'상단 연한 강조색 블록에 원형 증명사진을 좌측에 두고, 우측에 한 줄 태그라인(강조색 볼드)과 「OOO 입니다」를 대형으로 앉힌다. 각 섹션은 01·02·03·04 번호를 강조색으로 제목 앞에 붙이고 그 아래 얇은 가로선으로 구획한다. 기본 정보는 강조색 원형 불릿을 붙여 2열로, 업무 스킬은 좌측 역량 목록 + 우측 도넛 게이지 3개로 나눈다'},
+  {id:'cv_coral', docType:'cv', name:'코랄', category:'2단', calloutStyle:'top', layout:'headerblock',
+   colors:{bg:'#FFFFFF', text:'#2B211D', accent:'#DD5B39', surface:'#FCEAE3', line:'#EDD9D1'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'서비스·마케팅 직군, 따뜻하고 활기 있는 톤', characteristics:['상단 코랄 블록에 태그라인 + 「OOO 입니다」','우측 사각 증명사진','영문 대문자 섹션명 + 3열 중앙정렬 표','행 사이 얇은 선'],
+   texture:'없음', layoutGuide:'상단 연코랄 블록에 한 줄 태그라인 → 이름(대형 볼드) + 「입니다」(가는 글씨) → 라벨/값 정보를 배치하고 우측에 사각 증명사진. 본문은 좌측에 영문 대문자 섹션명, 우측에 3열 중앙정렬 표(기관 / 내용 / 기간). 코랄은 상단 블록과 섹션 상단선에만 쓰고 본문 글자는 검정을 유지'},
+  {id:'cv_mint', docType:'cv', name:'민트', category:'테크', calloutStyle:'fill', layout:'label',
+   colors:{bg:'#FFFFFF', text:'#16211E', accent:'#0E9384', surface:'#DFF3F0', line:'#DCE5E3'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'스타트업·프로덕트 직군, 산뜻하고 명확한 톤', characteristics:['항목명에 민트 배경 라벨','산세리프 통일','넉넉한 행간','스킬 게이지 민트'],
+   texture:'없음', layoutGuide:'항목명을 민트 배경 라벨로 처리하고 글자는 흰색으로, 구분선은 아주 얇게 유지한다. 강조색은 항목명 라벨과 스킬 게이지에만 쓰고 본문은 검정으로 둔다'},
+  {id:'cv_plum', docType:'cv', name:'플럼', category:'2단', calloutStyle:'plainline', layout:'sidebar',
+   colors:{bg:'#FFFFFF', text:'#2A1F2A', accent:'#8E3B62', surface:'#F6E8EF', line:'#E6D6DE'}, fonts:{title:'Noto Serif KR', body:'Noto Sans KR'},
+   mood:'브랜드·콘텐츠 직군, 차분하면서 선명한 톤', characteristics:['상단 연플럼 헤더에 원형 사진 + 대형 이름','좌측 좁은 컬럼 / 우측 넓은 컬럼','영문 대문자 섹션명 자간 넓게','컬럼 사이 세로 구분선'],
+   texture:'없음', layoutGuide:'상단에 연한 플럼 배경 헤더 블록을 풀블리드로 두고 원형 증명사진과 이름·직무를 나란히. 본문은 좌측 34% (CONTACT·SKILLS·LANGUAGE) / 우측 66% (PROFILE·EXPERIENCE·EDUCATION) 2단으로 나누고 사이에 세로 구분선. 섹션명은 영문 대문자 + 자간 0.22em'},
 ];
 
 /* ================= 포트폴리오 (A4) =================
@@ -250,6 +283,24 @@ const FOLIO_TEMPLATES = [
    colors:{bg:'#FFFFFF', text:'#141414', accent:'#A8341F', surface:'#F5F2F0', line:'#E0DCD9'}, fonts:{title:'Playfair Display', body:'Pretendard'},
    mood:'잡지 피처 기사 지면', characteristics:['전폭 대형 세리프 이름','드롭캡으로 시작하는 인트로','2단 컬럼 본문','중앙 풀쿼트'],
    texture:'없음', layoutGuide:'상단에 이름을 지면 폭 전체로 아주 크게, 아래 굵은 선으로 끊는다. 인트로 첫 글자는 드롭캡(본문 3.5배, 강조색)으로 3줄 높이. 본문은 2단 컬럼. 중간에 좌우 여백을 크게 준 중앙 정렬 풀쿼트를 이탤릭 세리프로 넣는다'},
+  /* 아래 4종 — 첨부 견본의 컬러 서식을 옮긴 것.
+     canvas는 신규 서식(상단 컬러 밴드 + 세리프 이탤릭 섹션 제목 + 2열 블록). */
+  {id:'fo_rose', docType:'folio', name:'로즈', category:'개성', calloutStyle:'fill', layout:'canvas',
+   colors:{bg:'#FFFFFF', text:'#2E2126', accent:'#A85277', surface:'#FAEEF3', line:'#E7D3DC'}, fonts:{title:'Noto Serif KR', body:'Pretendard'},
+   mood:'캔버스형 한 장 요약, 부드러운 브랜드 톤', characteristics:['상단 로즈 밴드에 세리프 2줄 제목','우측 알약 배지 + 링크','섹션 제목은 세리프 이탤릭','2열 블록 그리드'],
+   texture:'없음', layoutGuide:'상단 강조색 밴드에 이름을 세리프로 크게, 바로 아래 줄에 Portfolio를 이탤릭 반투명으로 겹쳐 쓴다. 밴드 우측에는 직무를 알약형 테두리 배지로, 그 아래 링크를 작게 우측 정렬. 소개는 좌측에 진한 색 세로 블록을 붙인 연한 배경 박스로. 섹션 제목은 세리프 이탤릭 + 바로 아래 얇은 선이고, 내용은 2열 블록 그리드로 나눈다'},
+  {id:'fo_amber', docType:'folio', name:'앰버', category:'기본', calloutStyle:'top', layout:'standard',
+   colors:{bg:'#FFFFFF', text:'#2B2620', accent:'#D97B22', surface:'#FDF2E4', line:'#E6D8C4'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'마케팅·브랜드 직군, 밝은 크림 톤', characteristics:['앰버 포인트 1색','인트로는 상단 굵은 선만','3분할 강점 카드','태그 칩 연앰버'],
+   texture:'없음', layoutGuide:'상단에 이름+Portfolio를 크게, 우측에 연락처·링크를 작게 우측 정렬. 인트로는 박스 없이 위쪽 굵은 강조색 선 하나로만 구획한다. 강점은 연한 크림 배경 카드 3분할, 태그는 연앰버 배경 칩으로'},
+  {id:'fo_forest', docType:'folio', name:'포레스트', category:'2단', calloutStyle:'box', layout:'headerblock',
+   colors:{bg:'#FFFFFF', text:'#1F2A24', accent:'#2F6B4F', surface:'#E4EFE8', line:'#D3E0D8'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'기획·운영 직군, 차분한 그린 톤', characteristics:['상단 연그린 블록에 태그라인 + 이름','영문 대문자 섹션명 + 좌측 고정 열','카드는 테두리만','표 헤더 딥그린'],
+   texture:'없음', layoutGuide:'상단 연그린 블록에 태그라인 → 이름 → 링크를 배치한다. 본문은 좌측에 영문 대문자 섹션명, 우측에 내용을 두는 2단 정렬. 강점 카드는 배경 없이 얇은 테두리로만 구획하고, 프로젝트 표 헤더는 딥그린 배경 + 흰 글자'},
+  {id:'fo_cobalt', docType:'folio', name:'코발트', category:'개성', calloutStyle:'plainline', layout:'marginalia',
+   colors:{bg:'#FFFFFF', text:'#1A1F2B', accent:'#2447C4', surface:'#E9EDFA', line:'#DCE1EE'}, fonts:{title:'Pretendard', body:'Pretendard'},
+   mood:'리서치 노트형 측주 지면, 선명한 블루 포인트', characteristics:['좌측 24%를 측주로 비움','섹션 번호를 크게 흘려 배치','대문자 소자 라벨','좁은 행폭 본문'],
+   texture:'없음', layoutGuide:'좌측 24%를 측주 영역으로 두고 섹션 번호를 아주 크게 연한 강조색으로 놓는다. 그 아래 대문자 소자 라벨과 연도 주석. 우측 본문은 세로선으로 구분하고 행폭을 92% 이내로 좁게 유지한다'},
 ];
 
 // 포트폴리오는 증명사진 없음이 기본 (상세 화면에서 켤 수 있다)
@@ -1181,7 +1232,8 @@ const SAMPLE = {
   attach:      '${SAMPLE.attach}',
   // 서식 구획명·메타 라벨 — 렌더러마다 다른 말을 쓰지 않도록 여기서만 정의
   lb: { info:'기본 정보', body:'내용', kind:'보고 구분',
-        author:'작성자', writeDate:'작성일', date:'일자', dept:'부서' },
+        author:'작성자', writeDate:'작성일', date:'일자', dept:'부서',
+        to:'수신', greet:'담당자 귀하,', closing:'감사합니다.' },
   chart:       { cap:'분기별 매출 추이', bars:[52, 86, 44, 68], labels:['Q1', 'Q2', 'Q3', 'Q4'] },
   code:        [['const', 'deck', '=', 'buildSlides', '(data)'], 'deck.render(\'2026-H1\')', '// 코드 블록 스타일 — 라인넘버 포함'],
 
@@ -1642,6 +1694,61 @@ function cvPageHTML(t, P){
       </div>`;
   }
 
+  if (layout === 'numbered'){
+    // 상단 연강조색 블록(원형 사진 + 태그라인 + 「OOO 입니다」) + 번호 붙은 섹션 + 도넛 게이지
+    const tint = mixHex(P.accent, P.bg, 0.14);
+    const sec = (no, name, inner) => `
+      <div style="margin-top:2.6cqw">
+        <div style="display:flex;align-items:baseline;gap:1.2cqw">
+          <span style="${tf};font-weight:800;font-size:2.5cqw;color:${P.accent}">${no}</span>
+          <span style="${tf};font-weight:800;font-size:2.5cqw;color:${P.text}">${name}</span>
+        </div>
+        <div style="border-top:1px solid ${P.line};margin-top:0.9cqw;padding-top:1.4cqw">${inner}</div>
+      </div>`;
+    const subL = (txt) => `<div style="${tf};font-weight:700;font-size:2.1cqw;color:${P.accent};letter-spacing:.04em">${txt}</div>`;
+    // 도넛 게이지 — 막대 게이지만 쓰면 다른 이력서와 구분이 안 된다
+    const donut = ([nm, , v]) => `
+      <div style="text-align:center;flex:1">
+        <div style="width:10.5cqw;aspect-ratio:1;border-radius:50%;margin:0 auto;background:conic-gradient(${P.accent} ${v}%, ${tint} 0);display:flex;align-items:center;justify-content:center">
+          <span style="width:70%;aspect-ratio:1;border-radius:50%;background:${P.bg};display:flex;align-items:center;justify-content:center;font-size:2cqw;font-weight:700;color:${P.text};${bf}">${v}%</span>
+        </div>
+        <div style="font-size:1.9cqw;color:${cap};margin-top:0.7cqw;${bf}">${nm}</div>
+      </div>`;
+    const dot = (k, v) => `<div style="display:flex;align-items:flex-start;gap:1.2cqw;font-size:2.1cqw;line-height:1.6;margin-top:0.9cqw;${bf}">
+      <span style="width:2.4cqw;height:2.4cqw;border-radius:50%;background:${P.accent};flex-shrink:0;margin-top:0.3cqw"></span>
+      <span><span style="color:${cap}">${k}</span> <span style="color:${P.text}">${v}</span></span></div>`;
+    const li = (s) => `<div style="font-size:2.1cqw;line-height:1.7;color:${P.text};${bf}">${s}</div>`;
+    const half = (inner) => `<div style="flex:1">${inner}</div>`;
+    return `
+      <div style="background:${tint};margin:-7% -7% 0;padding:5% 7%;display:flex;align-items:center;gap:3.5cqw">
+        ${photo('21%', 'circle')}
+        <div style="flex:1">
+          <div style="${bf};font-size:2.5cqw;font-weight:700;color:${P.accent}">${C.tagline}</div>
+          <div style="${tf};font-weight:800;font-size:6.2cqw;color:${P.text};line-height:1.15;margin-top:0.4cqw">${C.name} <span style="font-weight:400;font-size:3.8cqw">입니다</span></div>
+        </div>
+      </div>
+      ${sec('01', SAMPLE.lb.info, `<div style="display:flex;gap:3cqw">
+        ${half(C.info.slice(0, 2).map(([k, v]) => dot(k, v)).join(''))}
+        ${half(C.info.slice(2).map(([k, v]) => dot(k, v)).join(''))}
+      </div>`)}
+      ${sec('02', C.labels[4], `<div style="display:flex;gap:3.5cqw;align-items:center">
+        <div style="flex:1.1">${subL('SKILLS')}<div style="margin-top:0.8cqw">${C.skillList.slice(0, 4).map(li).join('')}</div></div>
+        <div style="flex:1">${subL('TOOLS')}<div style="display:flex;gap:1.4cqw;margin-top:1.2cqw">${C.skills.map(donut).join('')}</div></div>
+      </div>`)}
+      ${sec('03', C.labels[0] + ' 및 ' + C.labels[2], `<div style="display:flex;gap:3.5cqw">
+        <div style="flex:1">${subL(C.labels[0])}<div style="margin-top:0.8cqw">${C.edu.map(([d, s]) => li(s + `<br><span style="color:${cap};font-size:1.9cqw">${d}</span>`)).join('')}</div></div>
+        <div style="flex:1">${subL(C.labels[2])}<div style="margin-top:0.8cqw">${C.certs.map(([n, org, d]) => li(`${d} | ${n} <span style="color:${cap}">(${org})</span>`)).join('')}</div></div>
+      </div>`)}
+      ${sec('04', C.labels[1], `<div style="display:flex;gap:3.5cqw">
+        ${C.careers2.map(([d, co, desc]) => `<div style="flex:1">
+          ${subL(co)}
+          <div style="font-size:1.9cqw;color:${cap};margin-top:0.4cqw;${bf}">${d}</div>
+          <div style="font-size:2.1cqw;line-height:1.65;color:${P.text};margin-top:0.8cqw;${bf}">${desc}</div>
+        </div>`).join('')}
+      </div>`)}
+      ${footer('1 / 2')}`;
+  }
+
   // label — 좌측 항목명 / 우측 내용 2단 (기본, 실제 사용 중인 양식)
   const src = [(t.characteristics || []).join(' '), t.layoutGuide || ''].join(' ');
   const labelStyle = /배경 라벨|배경 띠/.test(src) ? 'fill' : /세로 바/.test(src) ? 'bar'
@@ -1889,6 +1996,42 @@ function folioPageHTML(t, P){
       ${foot()}`;
   }
 
+  if (layout === 'canvas'){
+    // 상단 강조색 밴드(대형 세리프 2줄 + 우측 알약 배지) + 세리프 이탤릭 섹션 제목 + 2열 블록 그리드
+    const onBand = luminance(P.accent) > 0.55 ? '#1a1a1a' : '#ffffff';
+    const faint = hexToRgba(onBand, .55);
+    const secT = (txt) => `
+      <div style="${tf};font-weight:400;font-style:italic;font-size:3.4cqw;color:${P.accent};margin-top:2.6cqw">${txt}</div>
+      <div style="border-top:1px solid ${mixHex(P.accent, P.bg, 0.5)};margin-top:0.5cqw"></div>`;
+    const blk = (name, inner) => `<div style="flex:1">${secT(name)}<div style="margin-top:1.2cqw">${inner}</div></div>`;
+    const li = (s) => `<div style="display:flex;gap:1.2cqw;margin-top:0.8cqw;font-size:2.1cqw;line-height:1.6;${bf}">
+      <span style="color:${P.accent};flex-shrink:0">•</span><span style="color:${P.text}">${s}</span></div>`;
+    return `
+      <div style="background:${P.accent};margin:-7% -7% 0;padding:5% 7%;display:flex;justify-content:space-between;align-items:flex-start;gap:3cqw">
+        <div>
+          <div style="${tf};font-weight:400;font-size:7.4cqw;line-height:1.02;color:${onBand}">${C.name}</div>
+          <div style="${tf};font-weight:400;font-style:italic;font-size:7.4cqw;line-height:1.02;color:${faint};margin-top:-0.4cqw">${F.title}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <span style="display:inline-block;border:1px solid ${faint};border-radius:999px;padding:0.6cqw 2cqw;font-size:2cqw;letter-spacing:.1em;color:${onBand};${bf}">${C.jobTitle}</span>
+          <div style="margin-top:1.2cqw;font-size:1.9cqw;line-height:1.6;color:${faint};${bf}">${F.links.join('<br>')}</div>
+        </div>
+      </div>
+      <div style="display:flex;margin-top:3cqw">
+        <div style="width:4cqw;flex-shrink:0;background:${mixHex(P.accent, P.bg, 0.55)}"></div>
+        <div style="flex:1;background:${mixHex(P.accent, P.bg, 0.12)};padding:1.6cqw 2.2cqw;font-size:2.2cqw;line-height:1.65;color:${P.accent};${bf}">${F.intro}</div>
+      </div>
+      <div style="display:flex;gap:3.5cqw">
+        ${blk('강점', F.cards.map(([h2, d]) => li(`<b>${h2}</b> — ${d}`)).join(''))}
+        ${blk('도구', `<div style="display:flex;gap:0.8cqw;flex-wrap:wrap;margin-top:0.8cqw">${F.side.tags.map(chip).join('')}</div>`)}
+      </div>
+      ${secT('프로젝트')}
+      ${projBlock(false, true)}
+      ${secT(F.side.name)}
+      <div style="font-size:2.1cqw;line-height:1.65;color:${P.text};margin-top:1cqw;${bf}">${F.side.desc}</div>
+      ${foot()}`;
+  }
+
   // standard — 실제 사용 중인 A4 포트폴리오 구성
   const topBar = /무지개/.test(src2)
     ? `<div style="height:0.7cqw;margin-top:1.6cqw;background:linear-gradient(90deg,#E52528,#F59E0B,#FDE047,#22C55E,#3B82F6,#8B5CF6)"></div>`
@@ -2101,6 +2244,33 @@ function pageHTML(t, kind){
           `<div style="font-size:2.2cqw;line-height:1.7;color:${P.text};${bf}">·&nbsp;&nbsp;${b}</div>`).join('')}</div>
         ${footer('1 / 2', cap)}`;
     }
+    if (style === 'letter'){
+      // 서신형 — 세리프 이탤릭 발신인 + 우측 대문자 문서명, 수신 블록, 서명, 하단 3분할 연락처
+      const soft2 = mixHex(P.accent, P.bg, 0.35);
+      const col = (k, v) => `<span style="flex:1;border-top:1px solid ${soft2};padding-top:0.8cqw;font-size:2cqw;color:${cap};${bf}">${k} · <span style="color:${P.text}">${v}</span></span>`;
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:3cqw">
+          <span style="${tf};font-weight:400;font-style:italic;font-size:5cqw;color:${P.accent}">${S.author2}</span>
+          <span style="${tf};font-size:2.5cqw;letter-spacing:.24em;color:${soft2}">${esc(titleSample(t))}</span>
+        </div>
+        <div style="height:1px;background:${soft2};margin-top:1.2cqw"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:3cqw;margin-top:3cqw">
+          <div>
+            <div style="${tf};font-style:italic;font-weight:700;font-size:2.7cqw;color:${P.text}">${S.dept}</div>
+            <div style="font-size:2.1cqw;color:${cap};line-height:1.6;margin-top:0.5cqw;${bf}">${S.reportSub}</div>
+          </div>
+          <div style="font-size:2.3cqw;color:${P.text};flex-shrink:0;${bf}">${S.fullDate}</div>
+        </div>
+        <div style="font-size:2.3cqw;color:${P.text};margin-top:2.8cqw;${bf}">${S.lb.greet}</div>
+        <div class="pv-para" style="color:${P.text};${bf};max-width:92%">${S.para}</div>
+        <div class="pv-para" style="color:${P.text};${bf};max-width:92%">${S.calloutBody}</div>
+        <div class="pv-para" style="color:${P.text};${bf};max-width:92%">${S.inlinePara}</div>
+        <div style="font-size:2.3cqw;color:${P.text};margin-top:2.4cqw;${bf}">${S.lb.closing}</div>
+        <div style="${tf};font-style:italic;font-size:3cqw;color:${P.text};margin-top:2cqw">${S.author2}</div>
+        <div style="margin-top:auto;display:flex;gap:3cqw;padding-top:3.4cqw">
+          ${col(S.lb.dept, S.dept)}${col(S.lb.author, S.author2)}${col(S.lb.date, S.fullDate)}
+        </div>`;
+    }
     // labelcol — Performance Review: 스몰캡스 세리프 제목 + 라벨/값 2열 + 하단 서명란
     const band = (txt) => `<div style="${tf};font-weight:700;font-size:2.5cqw;letter-spacing:.06em;color:${P.text};text-transform:uppercase;border-top:1px solid ${P.text};border-bottom:1px solid ${P.text};padding:0.8cqw 0;margin-top:2.6cqw">${txt}</div>`;
     const lv = (k, v) => `<div style="display:flex;gap:2.4cqw;border-bottom:1px solid ${P.line};padding:1.2cqw 0">
@@ -2121,7 +2291,7 @@ function pageHTML(t, kind){
         <span style="flex:1;border-top:1px solid ${P.text};padding-top:0.8cqw">일자: ${SAMPLE.fullDate}</span>
       </div>`;
   };
-  const WORD_STYLES = ['dashed', 'centered', 'labelcol'];
+  const WORD_STYLES = ['dashed', 'centered', 'labelcol', 'letter'];
   /* 섹션 제목 스타일 — 전부 "좌측 세로 바"로 통일되면 템플릿이 다 비슷해 보인다.
      레이아웃 가이드·특성 문구에서 성격을 읽어 6가지 중 하나로 갈린다. */
   const titleStyleOf = () => {
